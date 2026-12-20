@@ -1,0 +1,12 @@
+Circular-law Lean formalization
+Copyright 2026 Griffin P. Hurt
+
+The following project files are licensed under the Apache License, Version 2.0:
+- All Lean source files (*.lean) in this directory and its subdirectories.
+- The verification and audit scripts in scripts/.
+- lakefile.toml, lake-manifest.json, and lean-toolchain.
+
+The license text is provided in LICENSE. The manuscript, proof guides,
+explanatory examples and other original documentation are separately
+licensed under CC BY 4.0. See ../COPYRIGHT.md for the full scope of
+each license. Third-party material retains its own terms and notices.

@@ -1,0 +1,213 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor,booktabs}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{146861}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
+pdfauthor={Griffin P. Hurt},
+pdfsubject={Preprint v1.0. Probability theory and random matrices.},
+pdfkeywords={circular law, sparse random matrices, row sums, logarithmic potential, Lean},
+pdftitle={The sharp degree criterion for the circular law with independent row slices}}
+\setlength{\textwidth}{6.12in}
+\setlength{\oddsidemargin}{.19in}
+\setlength{\evensidemargin}{.19in}
+\setlength{\textheight}{8.73in}
+\setlength{\topmargin}{-.28in}
+\setlength{\headsep}{20pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\sg}{\sigma}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\Prob}{\xrightarrow{\mathbb P}}
+\newcommand{\circmeas}{\mu_{\mathrm{circ}}}
+\newcommand{\reg}{\mathcal D}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cell}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\LL}{\mathcal L}
+
+\newcommand{\BL}{d_{\mathrm{BL}}}
+\newcommand{\U}{U_{\mathrm{disk}}}
+\newcommand{\capd}{r_n}
+\newcommand{\err}{\mathfrak e}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\lean}[1]{{\small\ttfamily\color{accent}\detokenize{#1}}}
+\newcommand{\guide}[1]{\par\smallskip\noindent{\small\raggedright\textcolor{accent}{\textsc{Formal proof.}}\enspace #1\par}\smallskip}
+\newcommand{\smallhead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\begin{document}
+
+\title[The sharp degree criterion for independent row slices]{The sharp degree criterion for the circular law\\ with independent row slices}
+\author{Griffin P. Hurt}
+\date{December 20, 2026 \quad$\cdot$\quad Preprint v1.0}
+\thanks{Copyright 2026 Griffin P. Hurt. Licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+For AI use and proof verification, see Section~\ref{sec:formal}.}
+\begin{abstract}
+Let $M$ have $n$ independent rows, each uniform among binary
+vectors of length $n$ with exactly $d$ ones, $1\le d<n$. The empirical
+eigenvalue distribution of $M/\sqrt{d(1-d/n)}$ converges in probability
+to the circular law if and only if $\min(d,n-d)\to\infty$. Thus any
+divergent sparse degree suffices, even when empty columns force singularity
+with high probability. For each fixed nonzero complex shift we prove
+convergence of the normalized log determinant and control the logarithmic
+loss at every vanishing regularization scale. A block of unused columns
+selects rows independently of a coupled reference matrix, allowing us to
+sample its small singular subspace. The main results are formalized in Lean.
+\end{abstract}
+\maketitle
+
+\section{Results and proof strategy}\label{sec:statement}
+
+Let $[n]=\{1,\ldots,n\}$. Choose $R_1,\ldots,R_n$ independently and
+uniformly among the $d$-subsets of $[n]$. Put
+\[
+ M_{ij}=\one_{\{j\in R_i\}},\qquad v=d(1-d/n),\qquad X=M/\sqrt v.
+\]
+The diagonal is sampled in exactly the same way as every other position.
+The model fixes the row sums and allows random column sums.
+We take $d=d(n)$ with $1\le d<n$ eventually. Write $\mu_X$ for the
+measure giving weight $1/n$ to each characteristic root, with algebraic
+multiplicity, and $\circmeas$ for normalized area on the closed unit disk.
+We use the metric
+\[
+ \BL(\mu,\nu)=
+ \sup_{\substack{\|f\|_\infty\le1\\ \mathrm{Lip}(f)\le1}}
+ \left|\int f\,\dd\mu-\int f\,\dd\nu\right|
+\]
+over real-valued functions on $\C$. It metrizes weak convergence of
+probability measures on $\C$.
+
+\begin{theorem}[Exact degree criterion]\label{thm:main}
+For the model above,
+\[
+ \BL(\mu_X,\circmeas)\Prob 0
+ \quad\Longleftrightarrow\quad
+ \min\{d(n),n-d(n)\}\longrightarrow\infty .
+\]
+In particular, for $d=o(n)$ the necessary and sufficient condition is
+$d\to\infty$. Neither monotonicity nor a limit of $d/n$ is required.
+\end{theorem}
+
+For $z\in\C$ define the disk potential by
+\[
+ \U(z)=\int \log|z-w|\,\dd\circmeas(w)
+ =\begin{cases}(|z|^2-1)/2,& |z|\le1,\\ \log|z|,& |z|\ge1.\end{cases}
+\]
+
+\begin{theorem}[Every fixed nonzero shift]\label{thm:log}
+Assume $\min(d,n-d)\to\infty$. For fixed $z\in\C\setminus\{0\}$ and
+$\varepsilon>0$ the probability of the following event tends to zero.
+\begin{equation}\label{eq:detfailure}
+ \det(X-zI)=0\quad\text{or}\quad
+ \left|n^{-1}\log|\det(X-zI)|-\U(z)\right|>\varepsilon .
+\end{equation}
+Here the second test need only be performed when the determinant is
+nonzero.
+\end{theorem}
+
+\begin{cor}[A singular matrix with a circular limit]\label{cor:singular}
+If $d\to\infty$ and $\log n-d\to\infty$, then
+$\PP(\det X=0)\to1$ and $\mu_X\Prob\circmeas$.
+For instance $d=\ceil{\log\log\log n}$ works, as does any fixed
+number of iterated logarithms of depth at least two, rounded up.
+\end{cor}
+
+\smallhead{Relation to previous results}
+Nguyen and Vu~\cite[Theorem~1.4]{NV} treated the dense sign model.
+Li, Litvak and Yu~\cite[Corollary~1.4]{LLY} proved the circular law for
+$(\log n)^{2+\varepsilon}\le\min(d,n-d)=o(n)$, $0<\varepsilon<1$.
+The earlier preprint~\cite{H} reached $C_*\log n\le d=o(n)$ for large $C_*$.
+Theorem~\ref{thm:main} proves the conjecture in~\cite[Section~10.3]{H}
+and Conjecture~3.9 of~\cite{LLY} under their reduction to $d\le n/2$
+in Remark~1.5. The example $d=n-1$ shows why that restriction matters.
+This preprint makes no claim of priority or independent peer review.
+
+\smallhead{The main obstacle}
+Progressive exposure for matrices with independent entries, as in
+Sah, Sahasrabudhe and Sawhney~\cite{SSS}, motivates our use of
+growing square prefixes. In a fixed-weight row, knowing the first $s$
+entries changes the distribution of the next one. In a population of $N$
+labels, if $r_i$ ones remain in row $i$, its next entry has conditional
+mean $r_i/(N-s)$. Many of these means can vanish. For a singular
+subspace determined by the visible entries we need to show that enough
+conditional mass falls on coordinates that see the subspace.
+
+We resolve this by reserving a block of unused labels. Its hit rows
+sample the coordinates of a reference matrix for which the population
+excludes that block. A swap preserves the exact row laws and makes
+the reference independent of the sample. A rank estimate at a larger
+index transfers this information back to the current matrix. We need
+only a constant success probability for the whole growth procedure.
+Changing one row changes a singular-value count by at most one, so
+concentration then gives a probability bound that can be used recursively.
+
+\smallhead{Reading the proof}
+Section~\ref{sec:obstruction} proves necessity and explains the exceptional
+shift. Section~\ref{sec:reduction} gives the singular-value estimates and
+their summation. Sections~\ref{sec:geometry}--\ref{sec:spread} give
+the spread and minimum bounds. Sections~\ref{sec:rank}--\ref{sec:close}
+prove the intermediate estimates. Section~\ref{sec:finish} transfers
+potentials and handles the two density endpoints.
+Section~\ref{sec:loss} controls all vanishing regularization scales.
+Section~\ref{sec:formal} records the scope of the formal verification.
+All logarithms are natural.
+
+\input{obstruction}
+\input{reduction}
+\input{geometry}
+\input{spread}
+\input{rank}
+\input{sampling}
+\input{induction}
+\input{finish}
+\input{loss}
+\input{formal}
+
+\begin{thebibliography}{9}
+\bibitem{H} G. P. Hurt,
+\emph{The circular law for independent row slices down to logarithmic degree},
+v1.1-preprint (2026).
+\href{https://doi.org/10.5281/zenodo.23289935}{doi:10.5281/zenodo.23289935}.
+\bibitem{LLY} D. Li, A. E. Litvak and T. Yu,
+\emph{Least singular values of shifted sparse random combinatorial matrices},
+\href{https://arxiv.org/abs/2604.10446v2}{arXiv:2604.10446v2} (2026).
+\bibitem{NV} H. H. Nguyen and V. Vu,
+\emph{Circular law for random discrete matrices of given row sum},
+\href{https://doi.org/10.4310/JOC.2013.v4.n1.a1}{J. Combin. \textbf{4} (2013), 1--30}.
+\href{https://arxiv.org/abs/1203.5941}{arXiv:1203.5941}.
+\bibitem{SSS} A. Sah, J. Sahasrabudhe and M. Sawhney,
+\emph{The sparse circular law, revisited},
+\href{https://doi.org/10.1112/blms.13199}{Bull. Lond. Math. Soc. \textbf{57} (2025), 330--358}.
+\href{https://arxiv.org/abs/2310.17600v2}{arXiv:2310.17600v2}.
+\bibitem{FKS} A. Ferber, M. Kwan and L. Sauermann,
+\emph{Singularity of sparse random matrices: simple proofs},
+\href{https://doi.org/10.1017/S0963548321000146}{Combin. Probab. Comput. \textbf{31} (2022), 21--28}.
+\href{https://arxiv.org/abs/2011.01291}{arXiv:2011.01291}.
+\end{thebibliography}
+\end{document}

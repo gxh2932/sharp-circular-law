@@ -1,0 +1,105 @@
+\section{Estimating an exposed pair}\label{sec:sample}
+
+Consider any pair in Proposition~\ref{prop:detgrow}, starting with a
+visible square $A_s$. We have $n-s\le12k$ and $N-s\ge u_0$.
+In particular $N-s\ge2d$ eventually, since
+$d\le\capd$ and $K\le k$. The parameters from
+Section~\ref{sec:geometry} satisfy
+\begin{equation}\label{eq:seedcompare}
+ h=\floor{k/10^6},\qquad
+ \theta\le w\le R=\exp(-10^9D_h^5)
+\end{equation}
+uniformly for large $n$. Indeed $D_h\le\log(2\cdot10^6 n/k)$ and
+$\sqrt{n/k}$ eventually dominates every fixed multiple of this
+logarithm to the fifth power. Lemma~\ref{lem:spread} thus works with
+input residual at most $\theta$ and output radius $w/\sqrt N$.
+
+\subsection{From a subspace to scalar tests}
+
+For $V\subseteq\C^b$ write $\ell_i(V)=\|P_Ve_i\|_2$. For an orthonormal
+basis $v_1,\ldots,v_l$ choose independent fair signs and put
+$g=\sum_{j=1}^l\epsilon_j v_j$. Then
+\[
+ \|g\|_2=\sqrt l,\qquad
+ \E|\langle g,y\rangle|^2=\|P_V y\|_2^2,\qquad
+ \E|g_i|^2=\ell_i(V)^2,\qquad \E|g_i|^4\le3\ell_i(V)^4 .
+\]
+The last inequality follows by expanding and grouping the even
+multiplicities. Hence $\PP(|g_i|\ge\ell_i(V)/2)\ge3/16$
+by Cauchy--Schwarz applied above one quarter of the second moment.
+
+If $b\le N$ and $l\ge k/128$, at least $l/2$ labels have
+$\ell_i(V)^2\ge l/(2N)$, because $\sum_i\ell_i(V)^2=l$ and
+$\ell_i(V)\le1$. On these labels a fraction at least $1/16$ pass
+the preceding sign test with probability at least $1/8$, by averaging
+the fraction. Thus with probability at least $1/8$, $g/\sqrt l$ has
+at least $l/32\ge h$ coordinates of modulus at least $1/(2\sqrt{2N})$.
+This exceeds the starting threshold $a$ of Lemma~\ref{lem:grow}.
+We call a unit vector satisfying that starting condition \emph{seeded}.
+The same sign argument with arbitrary nonnegative coordinate weights
+gives probability at least $1/8$ of retaining at least $1/16$ of the
+weight on any prescribed set by requiring $|g_i|\ge\ell_i(V)/2$.
+
+\smallhead{The new row}
+The unexposed row is independent of the rectangle. Its norm after the
+shift is at most $\sqrt d+|\zeta|$, so the cap in \eqref{eq:probe} holds.
+If the singular-value test in \eqref{eq:probe} is small, each unit
+vector of its right tail space $V$ has image norm at most $\theta$,
+and $l=\dim V\ge u_0$. On the spread event, every seeded such vector
+has $t$ deviations of size $w/\sqrt N$ from every center.
+Extending by zero to the original population preserves these deviations.
+
+Fix a rectangle satisfying both the small singular-value condition
+and the spread conclusion. Apply Lemma~\ref{lem:little}(1) to
+$g/\sqrt l$ for each seeded outcome. The conditional probability
+over the row $y^*$ and the signs of the joint event
+\[
+ g/\sqrt l\text{ seeded},\qquad
+ |\langle g,y\rangle|\le w\sqrt{l/N}/8
+\]
+is at most $C_\beta/\sqrt d$. Conversely, whenever $\|P_Vy\|_2<\theta$,
+the probability over signs of violating the scalar inequality is at
+most $64N\theta^2/(lw^2)=o(1)$. This uses $l\ge k/128$ and
+$(n/k)w^{62}\to0$. Therefore a failed row test has probability $o(1)$,
+including the spread failure. In applying this argument the rectangle
+has the original visible-row law. No conditioning on success of the
+preceding column is needed.
+
+\smallhead{The next column}
+Let $J$ be the visible labels, $|J|=s$. Given the intersections
+$R_i\cap J$ in the $s$ visible rows, the indicators $Y_i$ of a prescribed
+next label are independent with
+\begin{equation}\label{eq:rate}
+ p_i=\frac{d-|R_i\cap J|}{N-s}\le\frac12.
+\end{equation}
+This follows by counting the possible completions of each row. There
+is no shift on this part of the new column. The probability of exceeding
+the norm cap is $o(1)$ by $\E\sum_i Y_i=sd/N\le d$ and $\eta_0\le d$.
+
+For the left tail space $V$ of $A_s$, set
+\[
+ F=\{i:\ell_i(V)\ge w^{10}\},\qquad m_F=\sum_{i\in F}p_i .
+\]
+Both objects are functions of the visible data. Fix a sufficiently large
+absolute constant $J_*$, independent of $d,n,k$. When $m_F\ge J_*$,
+the weighted sign estimate gives probability at least $1/8$ of
+\[
+ \sum_{i:|g_i|\ge w^{10}/2}p_i\ge J_*/16 .
+\]
+For each such outcome Lemma~\ref{lem:little}(2) bounds the probability
+that $|\langle g,Y\rangle|\le w^{10}/16$ by $C/\sqrt{J_*}$.
+For any $Y$ with $\|P_VY\|_2<\theta$, the sign probability of violating
+this scalar inequality is at most $256\theta^2/w^{20}=o(1)$.
+Averaging in the two orders, the probability of a small projection
+when $m_F\ge J_*$ is at most $16C/\sqrt{J_*}$ for all sufficiently large
+$n$. Choose $J_*$ so this is less than $10^{-8}$.
+
+It remains to exclude small $m_F$ when the tail singular value is small.
+Conditioning directly on $F$ does not make the $p_i$ typical. Instead
+we test the same visible data against a sample of rows constructed
+from unused labels.
+\guide{See \lean{DivStageBasis}, \lean{DivFreshRow}, \lean{DivExposure},
+\lean{DivSignProjection}, \lean{DivUnequalBall} and \lean{DivColumnProbe}.
+The formal proof uses a basis of seeded vectors for the row test. The
+sign averaging above gives the weaker constant needed here and also
+explains the column test.}

@@ -1,0 +1,223 @@
+\section{Transferring the logarithmic potential}\label{sec:finish}
+
+For $(\log n)^{2+\varepsilon}\le d\le n/2$, $0<\varepsilon<1$,
+Li, Litvak and Yu~\cite[Theorem~3.8]{LLY} compare log determinants with
+Bernoulli matrices at every fixed shift. We use regularized row
+replacement as in~\cite[Sections~8--9]{H}, then compare degrees
+and take complements.
+
+\subsection{The sparse reference law}
+
+We use the following inputs from the Bernoulli part of the existing
+formalization. If $Y$ has independent Bernoulli entries of mean $d/n$,
+$d\to\infty$, $d=o(n)$ and $z\ne0$ is fixed, then
+$Y/\sqrt d-zI$ is invertible with probability tending to one and
+\begin{equation}\label{eq:bern}
+ n^{-1}\log|\det(Y/\sqrt d-zI)|\Prob\U(z).
+\end{equation}
+Moreover for its singular values $s_i$ and any $\varepsilon>0$,
+\begin{equation}\label{eq:ui}
+ \lim_{T\to\infty}\limsup_n
+ \PP\left\{\frac1n\sum_{i:-\log s_i>T}(-\log s_i)>\varepsilon\right\}=0 ,
+\end{equation}
+where a zero singular value counts as a failure.
+For Section~\ref{sec:loss} we need the stronger assertion that for each
+$\varepsilon>0$ the probability in \eqref{eq:ui} tends to zero as
+$n\to\infty$ for every sufficiently large fixed $T$.
+
+Here is the deduction of this stronger form. The Bernoulli inputs give
+weak convergence in probability of the singular-value measure to a
+deterministic law $\nu_z$ with integrable logarithm, convergence of
+the empirical log mean to $\int\log s\,\dd\nu_z(s)$, and boundedness
+in probability of the empirical second moment. The first two assertions
+concern the same limit law. The empirical means of $\log^+s$ converge
+to its integral by truncation, since for $s>e^b$, $b>0$, we have
+$\log s\le e^{-b}s^2$. Subtraction gives convergence of the means
+of $H(s)=(-\log s)_+$ outside the vanishing singular event. For fixed
+$b>0$, $\min(H,b)$ extends continuously to zero with value $b$. Hence
+the empirical mean of $(H-b)_+$ converges in probability to its integral,
+which tends to zero as $b\to\infty$. Choose $b$ so the integral is
+below $\varepsilon/4$ and use $H\one_{\{H>T\}}\le2(H-b)_+$ for
+$T\ge2b$. See also the independent-entry argument of~\cite{SSS}.
+\guide{See \lean{BernoulliCircularLaw}, \lean{BernoulliBottomLogTailTheorem},
+\lean{BernoulliLogDeterminant} and \lean{IndependentBernoulliLogTails}.
+The fixed-cutoff argument is in \lean{EmpiricalNegativeLogUI},
+specialized to the Bernoulli law in \lean{LossBernoulli}.
+The full proof of the earlier inputs is outside this note.}
+
+Use independent matrices $M,Y$ and put $A=M-z\sqrt d I$,
+$B=Y-z\sqrt d I$. For either, regularize at $\eta=d^{1/8}$ in raw
+units. We claim
+\begin{equation}\label{eq:ridgecost}
+ \frac1n\E|F_\eta(A)-F_\eta(B)|
+ \le \frac{576\sqrt{\log(ed)}}{\eta}=o(1).
+\end{equation}
+To see this, telescope through matrices replacing one row at a time.
+Conditional on all other rows $C$, the increment from adding $y^*$ is
+\[
+ \tfrac12\log\left(\eta^2+\langle P y,y\rangle\right),
+ \qquad
+ P=I-C^*(CC^*+\eta^2 I)^{-1}C .
+\]
+This is the Schur complement in the row Gram matrix, and $0\le P\le I$.
+With the deterministic shift folded into the translation, the increment
+is $\log D$ in Lemma~\ref{lem:rowinput}. The two distances are at
+least $\eta$. Center both distances at the same independent Bernoulli
+mean and use the $1/\eta$ Lipschitz bound for the logarithm. This gives
+\eqref{eq:ridgecost} after summation.
+
+The gap \eqref{eq:gap} tends to zero on average in probability for
+$A$ by Corollary~\ref{cor:loss}. For $B$, given $T\ge0$, eventually
+$\log L+T\le\log\sqrt d$. Thus for each $s_i>0$,
+\[
+ \pos{\log L-\log(\sqrt d\,s_i)}
+ \le(-\log s_i)\one_{\{-\log s_i>T\}} .
+\]
+Use \eqref{eq:ui} and $\eta/L=d^{-1/8}\to0$. Both zero events have
+vanishing probability. Subtracting the common $\log\sqrt d$ from the
+normalized raw log determinants, we conclude from \eqref{eq:bern} that
+\begin{equation}\label{eq:sparselimit}
+ n^{-1}\log|\det(M/\sqrt d-zI)|\Prob \U(z)
+ \qquad(d\to\infty,\ d=o(n)).
+\end{equation}
+This comparison does not condition the whole Bernoulli matrix on its
+row sums. Each use of conditioning concerns just one row.
+
+\guide{See \lean{DivRidgeIncrement}, \lean{DivRidgeFull},
+\lean{DivRidgeLaw}, \lean{DivRidgeGap}, \lean{DivBulk},
+\lean{DivMeanLoss}, \lean{DivReduction} and \lean{DenseTransfer}.}
+
+\subsection{From sparse degrees to half density}
+
+Let $2d\le n$ eventually and $d\to\infty$. Use an independent reference
+sample of degree $a=\min(d,\capd)$, writing the two matrices as $M_d,M_a$.
+Then $a\to\infty$, $a=o(n)$ and $a\ge d^{2/3}$.
+Set
+\[
+ c_d=\sqrt{d(1-d/n)},\qquad c_a'=\sqrt a,\qquad
+ H_d=M_d/c_d-zI,\qquad H_a'=M_a/c_a'-zI,\qquad
+ \eta=d^{-7/24}.
+\]
+Primes distinguish the reference sample even if $a=d$.
+We prove $n^{-1}\E|F_\eta(H_d)-F_\eta(H_a')|\to0$.
+The level is chosen so that
+\begin{equation}\label{eq:twoscales}
+ \sqrt a\,\eta\ge d^{1/24},\qquad
+ \frac{c_d\eta}{d^{1/4}}\le d^{-1/24},\qquad
+ \frac{c_a'\eta}{a^{1/4}}\le d^{-1/24}.
+\end{equation}
+The first inequality allows a comparison of individual rows. The last
+two allow the regularization to be removed at both degrees.
+\smallhead{Centering}
+Write $J_n=\one\one^*$. In $H_d,H_a'$ replace each random matrix
+$M_b$ by $M_b-(b/n)J_n$. For a generic pair $A,A'$ of the uncentered
+and centered shifted matrices, let $s,t$ be their constant row sums.
+Then $A-A'=((s-t)/n)J_n$ and
+\[
+ AA^*-A'(A')^*=(|s|^2-|t|^2)J_n/n .
+\]
+Appending a row of entries $t/\sqrt n$ to $A^*$ and one of entries
+$s/\sqrt n$ to $(A')^*$ makes their column Gram matrices equal.
+For a rectangular matrix $C$ use
+$F_\eta(C)=\tfrac12\log\det(CC^*+\eta^2 I)$.
+Thus the two regularized row potentials agree after insertion, since
+the row Gram matrices have the same spectrum, including the extra zero. Each increment lies between
+$\log\eta$ and $\log(\eta+\max(|s|,|t|))$, by the Schur complement.
+Thus each centering correction costs at most
+$\log((\eta+|z|+n)/\eta)=O_z(\log n)$ before division by $n$.
+
+\smallhead{Centered row replacements}
+Telescope as before. Conditional on the remaining rows, write $P$ for
+the common positive contraction and $b_1$ for the fixed diagonal shift
+in the inserted vector (conjugated for a column representation).
+Compare each centered slice distance with the root-mean-square distance
+of the corresponding centered independent Bernoulli row. By scaling
+Lemma~\ref{lem:rowinput} back to raw row units, its mean absolute
+error is at most
+\[
+ \frac{288\sqrt{\log(ed)}+6}{\sqrt a/2},
+\]
+since both normalizers are at least $\sqrt a/2$ and $a\le d$.
+The two squared root-mean-square distances take the form
+\[
+ \eta^2+\langle P b_1,b_1\rangle+\omega\tr P,
+ \qquad \omega_d=1/n,\qquad \omega_a'=(1-a/n)/n.
+\]
+They lie within a factor $1/(1-a/n)$ of each other. Thus their
+log distances differ by at most $2a/n$, independently of $\eta$.
+Using the Lipschitz bound only for the two absolute errors, we obtain
+\[
+ \frac{\E|F_\eta(H_d)-F_\eta(H_a')|}{n}
+ \le \frac{2}{n}\log\frac{\eta+|z|+n}{\eta}
+ +\frac{2(288\sqrt{\log(ed)}+6)}{(\sqrt a/2)\eta}
+ +2a/n=o(1).
+\]
+By Corollary~\ref{cor:loss} and \eqref{eq:twoscales}, the normalized
+gap between the regularized and ordinary potentials vanishes in
+probability for both matrices, and by \eqref{eq:min} both zero events
+have probability tending to zero. Apply \eqref{eq:sparselimit} to $a$.
+This proves Theorem~\ref{thm:log} up to half density.
+
+\smallhead{Returning to eigenvalues}
+We use the hermitization criterion proved in the underlying project.
+If $n^{-1}\|X\|_{\HS}^2$ is bounded in probability and the normalized
+log determinant converges in probability to $\U(z)$ for area-almost
+every $z$, then $\mu_X$ converges in probability to $\circmeas$ in
+bounded-Lipschitz distance. Briefly, the energy bound controls the
+second moment of the roots by Schur triangularization. The logarithmic
+kernel has a locally square-integrable singularity and its positive
+part grows slowly at infinity. The potentials thus have locally bounded
+spatial second moments in probability. Pointwise convergence in probability
+almost everywhere implies convergence in measure on compact sets in
+probability, by Fubini. Truncation and the spatial second-moment bound
+give convergence against smooth compactly supported test functions.
+Applying $\Delta\log|z-\lambda|=2\pi\delta_\lambda$ and using tightness
+gives the stated measure convergence.
+
+Here $n^{-1}\|X\|_{\HS}^2=d/v\le2$. The exceptional singleton $z=0$
+has area zero. We have proved the sufficiency direction of
+Theorem~\ref{thm:main} for all $d\to\infty$ up to half density.
+
+\guide{For the comparison see \lean{DenseRescale}, \lean{DenseCompare},
+\lean{DenseHybrid}, \lean{DenseGram}, \lean{DenseCenter} and
+\lean{DenseRestore}. The scales and transfers are in
+\lean{DenseParameters}, \lean{DenseRates}, \lean{DenseGap},
+\lean{DenseTransfer} and \lean{DenseLogLimit}. The final steps use
+\lean{DenseLogTail}, \lean{CircularHermitization} and \lean{DenseHalf}.}
+\subsection{The complement for degrees greater than half}
+
+Write $J_n$ for the all-ones matrix. Complementing each row is a
+bijection of the uniform sample spaces at degrees $d$ and $n-d$ and
+leaves $v$ unchanged. Consider
+\[
+ X=M/\sqrt v,\qquad X'=-(J_n-M)/\sqrt v,\qquad
+ s=d/\sqrt v,\quad t=-(n-d)/\sqrt v.
+\]
+The line spanned by $\one$ is invariant under both, with eigenvalues
+$s,t$. The induced operators on the quotient by that line agree,
+because the difference has image in the line. A basis beginning with
+$\one$ therefore gives the polynomial identity
+\begin{equation}\label{eq:exchange}
+ \chi_X(\lambda)(\lambda-t)=\chi_{X'}(\lambda)(\lambda-s)
+\end{equation}
+with algebraic multiplicities, even in the presence of nontrivial
+Jordan blocks.
+
+In particular, the two empirical measures differ by
+$n^{-1}(\delta_s-\delta_t)$, at bounded-Lipschitz cost at most $2/n$.
+Negation preserves the disk measure. For the log determinant, once
+$\min(d,n-d)$ tends to infinity both $|s|$ and $|t|$ tend to infinity
+and are eventually at most $n$. For a fixed $z$, the two factors
+$|z-s|,|z-t|$ both lie in $[1,2n]$ eventually. By \eqref{eq:exchange}
+the zero events then agree, and the normalized log determinants
+differ on their complement by at most $\log(2n)/n$. The comparison
+matrix $X'$ uses the shift $-z$ for the unsigned complement. Since
+$\U(-z)=\U(z)$, both conclusions pass to the larger degree.
+
+Apply the half-density conclusions to the single sequence
+$\min(d,n-d)$, using the two shifts $\pm z$ as needed at each $n$.
+Together with Proposition~\ref{prop:flat} this proves both theorems.
+Proposition~\ref{prop:empty} gives Corollary~\ref{cor:singular}.
+\guide{See \lean{DenseExchange}, \lean{DenseReflection},
+\lean{DenseComplement}, \lean{DenseOutlier}, \lean{DenseFullTail} and
+\lean{SharpCriterion}.}

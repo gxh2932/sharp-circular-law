@@ -1,0 +1,10 @@
+formalization/.lake/
+__pycache__/
+*.pyc
+*.aux
+*.log
+!verification/*.log
+*.out
+*.xdv
+*.synctex.gz
+.DS_Store

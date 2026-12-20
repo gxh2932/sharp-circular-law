@@ -1,0 +1,102 @@
+\section{Scope of the formalization}\label{sec:formal}
+
+The accompanying source archive extends the formalization
+of~\cite{H}. The proof files use Lean 4.28.0 and its pinned
+mathlib dependencies. In the table each declaration is in the
+\lean{CircularLaw} namespace. The proof guides in the formalization
+directory link to the modules.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical assertion & Declaration\\
+\midrule
+Theorem~\ref{thm:main} & \lean{circular_law_iff}\\
+Two endpoint conditions & \lean{circular_law_iff_both}\\
+Sparse specialization & \lean{sparse_circular_law_iff}\\
+Theorem~\ref{thm:log} & \lean{shifted_log_determinant_limit}\\
+Corollary~\ref{cor:singular} & \lean{singular_circular_law}\\
+All fixed iterated logarithms, depth $\ge2$ &
+ \lean{iterated_log_singular_circular_law}\\
+Proposition~\ref{prop:flat} & \lean{Divergent.flat_obstruction}\\
+Empty-column variance & \lean{Void.variance}\\
+Minimum bound & \lean{Dense.half_minimum_limit}\\
+Intermediate ranks & \lean{Dense.lower_ranks}\\
+Mean logarithmic loss & \lean{Dense.tail_limit}\\
+Theorem~\ref{thm:uniform} & \lean{uniform_regularization_loss}\\
+Scale criterion \eqref{eq:scaleiff} & \lean{regularization_loss_iff}\\
+Absolute-log tail \eqref{eq:absolute} & \lean{singular_log_uniform_integrability}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallhead{Definitions and endpoints}
+\lean{RowSlice} is the type of supports of cardinality $d$ in a finite
+set of cardinality $n$. The finite uniform law on all tuples of such
+supports assigns each tuple probability $\binom nd^{-n}$.
+\lean{Statement} defines the normalized matrix, empirical measure,
+disk measure and metric. The main equivalence assumes $d(n)\le n$
+eventually. Lean takes the reciprocal of zero to be zero. At degrees
+$0,n$ its normalized matrix is therefore zero, and the converse still
+applies. For ordinary division the theorems in this note assume the
+eventual interior condition. Likewise the fixed-shift theorem explicitly
+includes singularity in its failure event, so it is independent of any
+value assigned to $\log0$.
+
+\smallhead{Direct formulation}
+The separate file \lean{SharpStatement.lean} writes the sample space
+as Boolean matrices with row sums $d$. A deviation is witnessed by a
+bounded Lipschitz function whose empirical average over characteristic
+roots differs from its area average on the disk. The probability is
+the number of exceptional Boolean matrices divided by $\binom nd^n$.
+A bijection proves this is the same event and probability as in the
+library. The file also covers the fixed-shift limit, the singular
+example and all three conclusions of Theorem~\ref{thm:uniform} in both
+normalizations. The file \lean{PlainModel.lean} states the propositions
+using only mathlib. In \lean{Comparison.lean} the same proofs type-check
+directly against these propositions.
+
+\smallhead{What was checked}
+The proofs use the project definitions of finite probabilities and
+convergence. The new argument does not use a previously established
+logarithmic degree threshold for row slices. Its older inputs include
+finite concentration, singular-value and Gaussian comparison estimates,
+the sparse Bernoulli potential theorem and the hermitization criterion.
+Each is proved within the project and its dependencies.
+The axiom audit permits only propositional extensionality, classical
+choice and quotient soundness. The files \lean{CaptureAudit.lean}
+and \lean{BernoulliAudit.lean} check the sampling and fixed-cutoff
+estimates separately.
+
+\smallhead{How to review}
+Start with \lean{SharpStatement}, \lean{SharpCriterion} and
+\lean{ZeroColumns}, then
+\lean{DenseLoss} and \lean{DivRankInduction}. The module references give
+the formal counterparts to the estimates here. Some elementary
+derivations above use different constants or short alternative proofs,
+especially for the scalar tests, the choice of seeded vectors and the
+amplification bound. The mathematical exposition and its correspondence
+with the definitions require separate review.
+
+\smallhead{Author contributions and AI use}
+Griffin P. Hurt directed the research, prompted the AI systems and
+contributed ideas. AI systems performed most of the mathematical
+development and drafting. OpenAI Codex assisted with the literature
+review, proof development, Lean formalization, manuscript preparation
+and internal checks for this work. This preprint has not been peer reviewed.
+
+\smallhead{Reproducing the checks}
+With the pinned toolchain installed, run the following commands from
+the \texttt{formalization} directory in the source archive.
+{\small\begin{verbatim}
+lake exe cache get
+bash scripts/verify.sh
+\end{verbatim}}
+The script builds the library, audits the axioms, checks the direct
+statements and replays the review modules using Lean's kernel.
+For an optional replay including all imports, run
+{\small\begin{verbatim}
+LEAN_NUM_THREADS=1 lake env leanchecker --fresh --verbose SharpStatement
+\end{verbatim}}
+The guide \texttt{SHARP\_STATEMENT\_REVIEW.md} explains the definitions.

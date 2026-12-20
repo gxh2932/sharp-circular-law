@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using this formalization."
+title: "Lean formalization of the sharp degree criterion for the circular law with independent row slices"
+type: software
+repository-code: "https://github.com/gxh2932/sharp-circular-law"
+authors:
+  - family-names: Hurt
+    given-names: Griffin P.
+license: Apache-2.0
+version: "1.0.0"
+preferred-citation:
+  type: article
+  status: preprint
+  title: "The sharp degree criterion for the circular law with independent row slices"
+  authors:
+    - family-names: Hurt
+      given-names: Griffin P.
+  year: 2026
+  version: "v1.0"
+  doi: "10.5281/zenodo.25457726"
+  url: "https://www.alphaxiv.org/abs/2612.sharp-circular-law"
+  license: CC-BY-4.0
+references:
+  - type: article
+    status: preprint
+    title: "The circular law for independent row slices down to logarithmic degree"
+    authors:
+      - family-names: Hurt
+        given-names: Griffin P.
+    year: 2026
+    doi: "10.5281/zenodo.23289935"

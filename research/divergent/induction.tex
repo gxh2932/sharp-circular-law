@@ -1,0 +1,219 @@
+\section{A sample independent of a reference square}\label{sec:close}
+
+The next argument handles the dependence of the left singular directions
+on the residual row weights. As in Section~\ref{sec:sample}, $s$ is the
+visible square size just before adding the next pair. We use a single
+block for each such estimate. The block serves to bound a probability.
+Its contents need never be revealed as part of the actual insertion.
+
+\subsection{Choosing the sample}
+
+Set $H=10^{24}/\beta$ and $b_0=\ceil{Hk/d}$. Uniformly for the
+indices under consideration,
+\[
+ b_0\le k/64\le N-s,\qquad Hk/N=o(1),\qquad
+ Hk\le db_0\le2Hk .
+\]
+Indeed $d\to\infty$, $d/k=o(1)$ and $k/n\le q/n=o(1)$.
+Fix any block $D$ of $b_0$ unused labels and put
+$I=\{i\le s:R_i\cap D\ne\varnothing\}$. Unconditionally the
+memberships in $I$ are independent with a common probability $\pi$
+satisfying
+\begin{equation}\label{eq:sampleprob}
+ Hk/2\le N\pi\le2Hk .
+\end{equation}
+The upper bound is the union bound, and the lower follows from the
+singleton estimate. Conditionally on the visible part, the union bound
+and \eqref{eq:rate} give
+\[
+ \E(|I\cap F|\mid\text{visible part})\le b_0 m_F .
+\]
+Hence
+\begin{equation}\label{eq:few}
+ \PP\{m_F<J_*,\ |I\cap F|\ge k/512\}\le512 b_0 J_*/k=o(1).
+\end{equation}
+We shall prove the reverse implication needed in probability.
+If the tail singular value is small, then, with high probability, the
+intersection $I\cap F$ has at least $k/512$ members.
+
+\begin{lem}[Reference square]\label{lem:reference}
+One may construct a shifted square $B_s$ of order $s$ with the same
+visible labels and shift, sampled with independent degree-$d$ rows from
+the population $[N]\setminus D$, so that $B_s$ is independent of $I$
+and its rows agree with $A_s$ outside $I$.
+\end{lem}
+\begin{proof}
+For each row draw an auxiliary independent uniform $d$-subset of
+$[N]\setminus D$. If the original row hits $D$, take the auxiliary row
+for the reference. If it misses $D$, take the original row. In the
+second case the conditional distribution of the original row given a
+miss is uniform on $d$-subsets of $[N]\setminus D$. Thus conditional on
+the hit indicators the resulting reference has exactly the same product
+law for every indicator string. Equivalently, swapping the two row
+samples only on a miss is an involutive permutation preserving the
+uniform product law and all hit indicators.
+\end{proof}
+
+\subsection{What the sample sees in a fixed subspace}
+
+For $y\in\C^s$ put
+\[
+ \mathcal R(y)=\{i:\max(|\Re y_i|,|\Im y_i|)>b_*\},
+ \qquad b_*=\frac{w}{8\sqrt N}.
+\]
+\begin{lem}[Simultaneous sampling]\label{lem:capture}
+For fixed $U\subseteq\C^s$ of complex dimension at most $Gk$,
+with probability $1-o(1)$ over $I$ one has
+\begin{equation}\label{eq:capture}
+ \forall y\in U,\qquad
+ |\mathcal R(y)|\ge\beta N/2\ \Longrightarrow\
+ |I\cap\mathcal R(y)|\ge k .
+\end{equation}
+The error bound is the same for every fixed $U$. Thus we can also
+condition on a random $U$ chosen independently of $I$.
+\end{lem}
+\begin{proof}
+Use a second independent sample $I'$ with the same law.
+If $I$ fails, choose a witnessing region depending only on $I$.
+There are only finitely many regions. Given this choice the expected
+number of hits by $I'$ in the region is at least $\beta Hk/4$.
+With conditional probability at least $1/2$ it has at least
+$B_0=\beta Hk/8$ hits, by the binomial lower-tail estimate.
+It suffices to bound the probability that one region has fewer
+than $k$ hits in $I$ and at least $B_0$ hits in $I'$.
+
+The expected union size is at most $4Hk$ by \eqref{eq:sampleprob}.
+The indicators of membership in the union are independent, so
+$\E\exp(|I\cup I'|)\le\exp(4(e-1)Hk)$. Thus the probability of
+$|I\cup I'|>16Hk$ is at most $e^{-8Hk}$. Expose for each coordinate
+how many samples contain it, leaving a fair independent swap whenever
+that number is one. On the union the possible traces of regions are
+determined by at most $64Hk$ real linear comparisons in at most $2Gk$
+real variables. By the counting bound in Lemma~\ref{lem:spread} their
+number is at most
+\[
+ \exp(64Hk e^{-1024}+2048Gk).
+\]
+A trace satisfying the two hit requirements must include at least
+$B_0-k$ singly sampled labels. Fewer than $k$ of these can be assigned
+to $I$. For a fixed trace this has probability at most
+$\exp(-(B_0-k)/16)$ by the binomial lower tail, since $B_0-k\ge4k$.
+Allowing a factor of two for the second sample, the failure probability
+is at most
+\[
+ 2e^{-8Hk}+2\exp\{64Hk e^{-1024}+2048Gk-(B_0-k)/16\}
+ \le 4 e^{-10^{21}k},
+\]
+using $\beta H=10^{24}$ and $G=10^{12}$. This argument counts
+patterns only on the two samples, so its cost has no factor $\log(n/k)$.
+\end{proof}
+
+\guide{The sample size and conditional estimate are in \lean{DivBlockMass}
+and \lean{DivBlockReady}. The coupling is in \lean{DivSwapReference}.
+The two-sample count is in \lean{DivGhostSample}, \lean{DivGhostPrediction},
+\lean{DivGhostSwitch} and \lean{DivCapture}. The formal induction
+uses the fixed upper bound $4\cdot10^{-9}$, which suffices for
+the pair estimate.}
+\subsection{Transfer from the reference square}
+
+Suppose the estimate at $Gk$ is available for the reference population,
+so that except with probability at most $\err_{Gk}$,
+$\mathcal A(B_s,Gk,T_{Gk})$ holds.
+Since $w=e^{-\sqrt{n/(Gk)}}$ and $L\ge1$, we have $T_{Gk}\ge w$.
+Let $U$ be the span of the last $Gk$ left singular directions of $B_s$,
+resolving ties by a rule depending only on $B_s$.
+Then
+\begin{equation}\label{eq:close}
+ w\,\dist(v,U)\le\|B_s^*v\|_2\quad(v\in\C^s).
+\end{equation}
+By Lemma~\ref{lem:reference}, \eqref{eq:capture} applies conditionally
+on $B_s$. We can therefore impose the reference estimate, capture and
+the left spread event for $A_s$ simultaneously at total failure cost
+$o(1)+\err_{Gk}$.
+
+\begin{lem}[Mass on the tested labels]\label{lem:mass}
+On these events, if $\sg_{s-u_0+1}(A_s)<\theta$, then
+$|I\cap F|\ge k/512$.
+\end{lem}
+\begin{proof}
+Let $V$ be the left tail space in the column test. Then
+$\dim V\ge u_0$ and $\|A_s^*v\|_2\le\theta\|v\|_2$ on $V$.
+Write $Q=B_s^*-A_s^*$, and let $P_I$ be coordinate projection onto
+$I$. The coupling gives $Q=QP_I$. Each difference row before taking
+adjoints is a difference of restricted weight-$d$ indicators, so
+$\|Q\|_{\HS}^2\le4sd$. After the first $h=\floor{k/10^6}$ right
+singular directions the operator norm is at most
+$2\sqrt{sd/h}\le1/w$ eventually, by \eqref{eq:payment}.
+
+Assume $|I\cap F|<k/512$. Inside $V$ require $v_i=0$ on $I\cap F$
+and require $P_I v$ orthogonal to those first $h$ right directions of
+$Q$. The remaining space $W$ has dimension
+$l\ge u_0-k/512-h\ge k/128$.
+For an orthonormal basis $(v_j)$ of $W$,
+\[
+ \sum_j\|P_Iv_j\|_2^2=\sum_{i\in I}\ell_i(W)^2
+ \le \sum_{i\in I\setminus F}\ell_i(V)^2\le s w^{20}.
+\]
+The random signed unit vector from Section~\ref{sec:sample} is seeded
+with probability at least $1/8$. Its expected squared norm on $I$ is
+at most $sw^{20}/l=o(w^{10})$. Thus there exists a seeded unit
+$v\in W$ with $\|P_Iv\|_2\le w^5$. This step uses only $W\subseteq V$
+and the coordinate restrictions. It allows $W$ to depend on the sample.
+
+Now $\|B_s^*v\|_2\le\theta+w^4\le2w^4$. By \eqref{eq:close} choose
+$y\in U$ with $\|v-y\|_2\le2w^3$. The spread of $v$ gives at least
+$\beta N$ coordinates of modulus at least $w/\sqrt N$. Outside fewer
+than $k$ coordinates, $|v_i-y_i|<b_*$, since
+\[
+ (3w^3)^2<k b_*^2
+\]
+for all large $n$. This last inequality follows from
+$(N/k)w^4\to0$. Therefore $|\mathcal R(y)|\ge\beta N-k\ge\beta N/2$.
+By capture there are at least $k$ members of $I$ in this region. This
+contradicts $\|P_Iy\|_2\le w^5+2w^3\le3w^3$.
+\end{proof}
+
+Lemma~\ref{lem:mass} and \eqref{eq:few} now imply that the probability
+of $m_F<J_*$ together with a small tail singular value is at most
+$o(1)+\err_{Gk}$. Combined with Section~\ref{sec:sample}, this gives
+a probability at most $1/4096$ of failure of either insertion in a
+given pair, for all sufficiently large $n$. This is a bound on the
+unconditional probability for each position of the pair. The block may
+even contain the next label. We use \eqref{eq:rate} given the visible
+square alone, before observing $I$, and combine the separate failure
+bounds by a union bound.
+
+\subsection{Closing the induction}
+
+\begin{proof}[Proof of \eqref{eq:mid}]
+For fixed $n,d,\zeta$ with $d\le\capd$, prove simultaneously for all
+$K\le k\le Gq$ and all admissible prefixes \eqref{eq:prefix} that
+\[
+ \PP\{\neg\mathcal A(B_M,k,T_k)\}\le\err_k .
+\]
+For large $n$, $Gq=o(n)$, so $k<M$, $2d\le N$, and the square orders
+and populations in these assertions are all asymptotic to $n$.
+Lemma~\ref{lem:base} proves the assertion at $k\ge q$.
+
+Proceed in decreasing order below $q$. The starting square of size
+$M-4k$ satisfies the prefix hypothesis at $2k$, because
+$n-(M-4k)\le12k\le8(2k)$. Moreover $T_{2k}\ge a_0$.
+At each pair the reference square has size $s$, population
+$N-b_0\ge s$ and $n-s\le12k\le8Gk$. Thus the call at $Gk$ is valid
+and both calls concern strictly larger indices at most $Gq$.
+The reference threshold and the errors always use the original $n$.
+
+The expected number of failed pairs is at most $4k/4096$.
+Since $u_0\ge k/64$, Markov's inequality bounds the chance of more
+than $u_0$ failures by $1/16$. This needs no independence between pairs.
+The initial failure costs at most $\err_{2k}$, uniformly $o(1)$.
+Proposition~\ref{prop:detgrow} gives success at $\floor{k/2}$ with
+probability at least $1/2$. Use \eqref{eq:amplify} to obtain the
+claim at $k$. Taking $M=N=n$ completes the proof.
+\end{proof}
+
+\guide{See \lean{DivReferencePlane}, \lean{DivDifference},
+\lean{DivTrimSpace}, \lean{DivTrimAverage}, \lean{DivCapturedVector},
+\lean{DivTransferMass}, \lean{DivRichLaw}, \lean{DivPairLaw} and
+\lean{DivRankInduction}. The limiting hypotheses are verified in
+\lean{DivInductionLimits}, \lean{DivRankLaw} and \lean{DenseBad}.}

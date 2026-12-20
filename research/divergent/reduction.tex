@@ -1,0 +1,87 @@
+\section{The singular-value estimates and their use}\label{sec:reduction}
+
+First suppose $d\to\infty$ and $2d\le n$ eventually. Fix $z\ne0$.
+We work in raw matrix units with
+\[
+ \sqrt d/2\le c\le\sqrt d,\qquad \zeta=cz,\qquad A=M-\zeta I .
+\]
+In particular $1\le|\zeta|\le d/16$ eventually. This window includes
+$c=\sqrt d$ and $c=\sqrt v$. Order singular values decreasingly,
+$\sg_1\ge\cdots\ge\sg_n$, and denote by $\mathcal A(B,k,t)$
+the assertion that at most $k$ of the singular values of $B$ are
+strictly below $t$. For a rectangular matrix we count up to its smaller
+dimension. Set
+\begin{gather*}
+ L=d^{1/4},\quad K=\ceil{n^{3/4}},\quad q=\ceil{n/d^{1/8}},
+ \quad \capd=\ceil{n^{2/3}},\quad
+ \tau=\exp\{-3\cdot10^9(\log n)^5\},\\
+ T_k=\begin{cases}L\exp(-\sqrt{n/k}),&k<q,\\L,&k\ge q,\end{cases}
+ \qquad
+ \err_k=2\exp\{-k^2/(1024n)\}.
+\end{gather*}
+Here $K\le q=o(n)$. The large constants below simplify the finite
+inequalities. They have no intended numerical significance.
+
+\begin{prop}[Singular values in raw units]\label{prop:target}
+Under these hypotheses,
+\begin{align}
+ &\PP\{\sg_n(A)\le\tau\}=o(1),\label{eq:min}\\
+ &\PP\{\neg\mathcal A(A,q,L)\}\le\err_q,\label{eq:base}\\
+ &\PP\{\neg\mathcal A(A,k,T_k)\}\le\err_k
+ \quad\text{if }d\le\capd,\quad K\le k\le q.\label{eq:mid}
+\end{align}
+The last two bounds hold for all sufficiently large $n$ in their
+indicated ranges, including nonmonotone sequences.
+\end{prop}
+
+\begin{cor}[Mean loss]\label{cor:loss}
+Outside an event of probability $o(1)$, $A$ is invertible and
+\[
+ \LL_L(A):=\frac1n\sum_{j=1}^n\pos{\log L-\log\sg_j(A)}
+ \le
+ \begin{cases}
+  K C_n/n+2\sqrt{q/n},& d\le\capd,\\
+  2 C_n n^{-1/12},& d>\capd,
+ \end{cases}
+ \qquad C_n=4\cdot10^9(\log n)^5.
+\]
+Both upper bounds vanish.
+\end{cor}
+\begin{proof}
+Use a union bound with $n\err_K=o(1)$ and \eqref{eq:min}.
+The loss of any one singular value is at most $C_n$, since $\log d\le\log n$.
+All the values with indices $j\le n-q$ have zero loss. For $d\le\capd$
+use the minimum for the last $K$ values and put $k=n-j$ for the rest.
+Their normalized loss is at most
+\[
+ \frac1n\sum_{k=K}^{q-1}\sqrt{n/k}\le2\sqrt{q/n}.
+\]
+If $d>\capd$, then $q/n\le2d^{-1/8}\le2n^{-1/12}$. For this range the
+minimum alone suffices on the last $q$ values.
+\end{proof}
+
+\smallhead{Why the logarithmic loss is enough}
+For a square matrix $B$ and $\eta>0$, define
+\[
+ F_\eta(B)=\tfrac12\log\det(BB^*+\eta^2 I)
+          =\tfrac12\sum_j\log(\sg_j(B)^2+\eta^2).
+\]
+Here $*$ is conjugate transpose. For $s>0$ and $L>0$,
+\begin{equation}\label{eq:gap}
+ 0\le\tfrac12\log(s^2+\eta^2)-\log s
+ \le \eta/L+\pos{\log L-\log s}.
+\end{equation}
+Indeed the left-hand difference decreases in $s$, and at $L$ it is
+at most $\log(1+\eta/L)$. Below $L$ use monotonicity of the first
+logarithm. Thus $n^{-1}F_\eta(A)$ and $n^{-1}\log|\det A|$ differ by
+$o_{\PP}(1)$ whenever $\eta/L\to0$, on the event that the determinant
+is nonzero. For $A/c$ use the ratio $c\eta/L$.
+This leaves room to choose a regularization large enough for
+one-row comparisons. The two choices appear in Section~\ref{sec:finish}.
+
+\guide{The definitions and summation are in \lean{DivRankRates},
+\lean{DivSumTail} and \lean{DivTailRates}. The minimum, base rank and
+intermediate ranks are in \lean{DenseMinimum}, \lean{DivBaseLaw} and
+\lean{DenseBad}. The combined bounds are \lean{Dense.tail_limit} and
+\lean{Dense.gap_limit}. The formal loss uses the total real logarithm
+and every use for an ordinary determinant controls the zero event separately.}

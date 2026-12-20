@@ -1,0 +1,219 @@
+\section{Building a square by rows and columns}\label{sec:rank}
+
+\subsection{The starting bound}
+
+Two inputs used here are valid for the full population $[N]$. Restricting
+to fewer visible labels is implemented in the linear map, so a row
+always has weight $d$ in the full population.
+
+\begin{lem}[One-row estimates]\label{lem:rowinput}
+Let $0\le P\le I$ be Hermitian, $b$ a deterministic complex vector,
+$\eta\ge0$, and $D(x)=(\eta^2+\langle P(x+b),x+b\rangle)^{1/2}$.
+Let $Y$ have independent Bernoulli entries with parameter $p=d/N$,
+and let $U$ be uniform on the row slice, $1\le d\le N/2$. Then
+\begin{align}
+ D_0^2:=\E D(Y)^2
+   &=\eta^2+p(1-p)\tr P+
+     \langle P(p\one+b),p\one+b\rangle,\label{eq:rms}\\
+ \operatorname{Var}(D(Y)^2)&\le8 D_0^2,\qquad
+ \big|\E D(Y)-D_0\big|\le6,\label{eq:moment}\\
+ \PP\{|D(U)-\E D(Y)|\ge t_0\}
+   &\le C_0\sqrt d\,e^{-t_0^2/1024}\quad (t_0>0).\label{eq:sliceconc}
+\end{align}
+In particular $\E|D(U)-\E D(Y)|$ and $\E|D(Y)-\E D(Y)|$
+are at most $288\sqrt{\log(ed)}$.
+\end{lem}
+\begin{proof}
+These are one-row inputs of the underlying formalization. To recall
+their derivation, write $Y=p\one+\xi$ and $\nu=p(1-p)$.
+Expanding gives \eqref{eq:rms}. In the centered quadratic term the
+diagonal part has variance at most $\nu\sum_i P_{ii}^2$, and the
+off-diagonal part at most $2\nu^2\sum_{i\ne j}|P_{ij}|^2$.
+Their covariance vanishes by centering. Use $\tr P^2\le\tr P$.
+The linear term has variance at most
+$4\nu\|P(p\one+b)\|_2^2$. The variance of the sum is bounded by twice
+the sum of the two variance bounds, giving \eqref{eq:moment}.
+If $D_0>0$, divide $|D(Y)^2-D_0^2|$ by $D(Y)+D_0\ge D_0$
+and use Cauchy--Schwarz. The case $D_0=0$ is immediate.
+
+The function $D$ is convex and 1-Lipschitz, by its representation as
+the norm of $(\eta,P^{1/2}(x+b))$. The finite product convex-distance
+inequality in the archived development~\cite{H} yields the tail
+$4e^{16}\exp(-t_0^2/1024)$ about its Bernoulli mean.
+Conditioning on $\sum_iY_i=d$ costs at most $4e^2\sqrt d$ by the
+binomial point mass at its mean. This gives \eqref{eq:sliceconc}
+with $C_0=16e^{18}$. Integrate the minimum of one and this tail,
+splitting at $256\sqrt{\log(ed)}$, to obtain the stated expectation
+bound. The same argument for $Y$ omits conditioning.
+\end{proof}
+\guide{These inputs are proved in \lean{RegularizedDistanceFourthMoment},
+\lean{RegularizedDistanceConcentration}, \lean{DistanceLogDegreeMoment}
+and \lean{DenseMoment}. They do not require a lower bound on $d$ in
+terms of $N$.}
+
+\smallhead{Amplification}
+For a square of order $M\le n$ determined row by row by independent
+samples, suppose $\mathcal A(B,\floor{k/2},t_0)$ holds with probability
+at least $1/2$. Then
+\begin{equation}\label{eq:amplify}
+ \PP\{\neg\mathcal A(B,k,t_0)\}\le\err_k .
+\end{equation}
+For clarity, a direct bounded-differences argument gives this form.
+The number of singular values below $t_0$ changes by at most one
+if one row is replaced, by interlacing with the common row deletion.
+Take two independent copies of this count. Their difference has mean
+zero and $2M$ independent inputs with changes bounded by one.
+The probability that the first count exceeds $k$ and the second is at
+most $\floor{k/2}$ is at most $\exp(-k^2/(4M))$ by the exponential
+martingale bound for bounded differences. Divide by $1/2$.
+The formal proof uses interlacing on a common principal submatrix
+and the finite product convex-distance bound, giving the weaker
+constant in $\err_k$.
+
+\begin{lem}[Base of the induction]\label{lem:base}
+Let $B$ be the shifted $M$ by $M$ visible square with
+$M\le N\le n$, $2d\le N$ and $q\le k\le M$. For all sufficiently
+large $d$, $\PP\{\neg\mathcal A(B,k,L)\}\le\err_k$ for every shift.
+\end{lem}
+\begin{proof}
+Take $r=\floor{k/8}$ and retain the first $M-r$ rows. For a fixed
+retained row, condition on the others. Their orthogonal complement in
+$\C^M$ has dimension at least $r+1$. Extend its projection by zero to
+the hidden coordinates. This preserves rank and norm. Lemma~\ref{lem:rowinput}
+applies with $\eta=0$ and the shift in $b$. Its root-mean-square
+distance for the independent Bernoulli row satisfies
+\[
+ D_0^2\ge(d/N)(1-d/N)(r+1)\ge d^{7/8}/32.
+\]
+Thus for large $d$ its mean exceeds $2d^{3/8}$.
+The probability of distance below $d^{3/8}$ for the slice row is
+at most $C_0\sqrt d\,\exp(-d^{3/4}/1024)$.
+The expected number of such rows is $o(r)$, since $n/r\le16d^{1/8}$.
+
+With probability at least $1/2$, discard at most $r$ such rows.
+The remaining matrix $B_0$ has full row rank and all its row distances
+are at least $d^{3/8}$, since deletion can only increase them.
+The diagonal entries of $(B_0B_0^*)^{-1}$ are the inverse squared
+row distances, by the Schur complement. Consequently
+\[
+ \sum_i\sg_i(B_0)^{-2}\le n d^{-3/4}.
+\]
+At most $n L^2 d^{-3/4}\le r$ singular values can be below $L$.
+Restoring the removed rows leaves at most $3r\le\floor{k/2}$ such
+values in $B$. Apply \eqref{eq:amplify}. This also proves \eqref{eq:base}.
+\end{proof}
+\guide{See \lean{DivVisibleProjection}, \lean{DivBaseProjection},
+\lean{DivSurvivors}, \lean{DivBaseLaw} and \lean{DivRankConcentration}.}
+\subsection{What a successful insertion buys}
+
+Fix $K\le k<q$ and $d\le\capd$. Keep $n$ fixed throughout the
+induction. The remaining arguments use sufficiently large $n$ so that
+$k\ge32$, $M\ge6k$ and \eqref{eq:paymentgap} below holds uniformly
+under \eqref{eq:prefix}. The square being grown has final size $M$ and sampling
+population $N$ satisfying
+\begin{equation}\label{eq:prefix}
+ M\le N\le n,\qquad n-M\le8k .
+\end{equation}
+Set
+\begin{equation}\label{eq:payment}
+ \begin{gathered}
+ u_0=\floor{k/32},\quad x_0=\sqrt{n/k},\quad
+ w=\exp(-x_0/10^6),\quad \theta=w^{32},\quad B_*=d^3,\\
+ a_0=L e^{-x_0/\sqrt2},\qquad \eta_0=a_0 k/n,\qquad
+ \Lambda=1+\log(B_*/\theta).
+ \end{gathered}
+\end{equation}
+The notation $u_0$ now counts reserved positions.
+The quantity $x_0$ tends to infinity uniformly in $k$. Indeed
+$n/k\ge d^{1/8}/2$, so $\log d=O(\log(n/k))$. It follows that $w$
+is smaller than any fixed negative power of $d\cdot(n/k)$ for all large $n$
+and
+\begin{equation}\label{eq:paymentgap}
+ \log(\eta_0/T_k)
+   =(1-1/\sqrt2)x_0-\log(n/k)
+   \ge4(1+8\Lambda).
+\end{equation}
+The coefficient of $x_0$ on the right is $1024/10^6$.
+
+For a matrix $C$ with at least $r$ positive singular values define
+\[
+ P_r(C)=\prod_{i\le r}\sg_i(C),\qquad
+ \Delta_r(C)=\sum_{i\le r}\left[
+     \tfrac12\log(\eta_0^2+\sg_i(C)^2)-\log\sg_i(C)\right].
+\]
+Appending a row or column can only increase the individual previous
+singular values, so it cannot increase $\Delta_r$ at fixed $r$.
+
+Consider appending a row $y^*$ to $C$ with $s$ rows and at least $s$
+columns. For a column insertion take adjoints. Let $V$ be the orthogonal
+complement of the first $s-u_0$ right singular directions, choosing an
+orthonormal completion if necessary. Fix all choices from the current
+matrix alone. The proof also works if we constrain only the positive
+directions among these $s-u_0$ directions. This may enlarge $V$ by
+null directions while preserving the residual bound on $V$ whenever
+the singular-value test is small. Neither choice uses $r$.
+The insertion fails if either
+\begin{equation}\label{eq:probe}
+ \eta_0+\|y\|_2>B_* \quad\text{or}\quad
+ \left(\sg_{s-u_0+1}(C)<\theta\ \text{ and }\ \|P_Vy\|_2<\theta\right).
+\end{equation}
+For the column test $C$ is the adjoint of the current square, so $V$
+is a left subspace. For the subsequent row test $C$ is the new
+$s$ by $s+1$ rectangle. Here $V$ includes a right null direction.
+
+\begin{lem}[One insertion]\label{lem:insert}
+Assume $C$ has at least $r$ positive singular values.
+If \eqref{eq:probe} does not occur and $r+u_0\le s$, the enlarged matrix
+$C'$ satisfies $P_{r+1}(C')\ge\theta P_r(C)$ and
+$\Delta_{r+1}(C')\le\Delta_r(C)+\Lambda$.
+\end{lem}
+\begin{proof}
+If $\sg_{r+1}(C)\ge\theta$, interlacing gives the product bound.
+Otherwise $\sg_{s-u_0+1}(C)\le\sg_{r+1}(C)<\theta$, so
+$\|P_Vy\|_2\ge\theta$. In a left singular basis for
+the old rows, retain just the first $r$ rows and the new row.
+Their volume is $P_r(C)$ times the distance of $y$ from the span of
+the first $r$ right directions. That distance is at least $\|P_Vy\|_2$
+and the volume is bounded by $P_{r+1}(C')$.
+
+Put $f(t)=\tfrac12\log(\eta_0^2+t^2)$. If $\sg_{r+1}(C')\ge\eta_0$,
+the extra deficit is at most one and the result follows. Otherwise
+$f(\sg_{r+1}(C'))\le\log\eta_0+1$.
+For the first $r$ terms the increase of $\sum f(\sg_i)$ is at most
+the increase of the full regularized row sum minus $\log\eta_0$.
+This uses nonnegative changes at all old indices and the additional last
+term of size at least $\log\eta_0$ (count a zero if needed).
+By the Schur complement the full increase is at most
+$\log(\eta_0+\|y\|_2)$. Thus the increase of the regularized prefix
+when moving from $r$ to $r+1$ is at most $1+\log B_*$. Subtract the
+logarithmic product gain $\log\theta$ to finish the proof.
+\end{proof}
+
+\begin{prop}[Deterministic growth]\label{prop:detgrow}
+Begin at the square of size $s_0=M-4k$ and suppose
+$\mathcal A(B_{s_0},2k,a_0)$ holds. Insert the next column and then
+the next row, repeating for $j_0=4k-u_0$ pairs. If at most $u_0$
+pairs contain a failure, then $\mathcal A(B_M,\floor{k/2},T_k)$ holds.
+\end{prop}
+\begin{proof}
+Initially retain $r_0=s_0-2k$ values. By \eqref{eq:gap} the initial
+deficit is at most $n\eta_0/a_0=k$. On a failed pair keep the old $r$.
+On a successful pair use Lemma~\ref{lem:insert} whenever allowed.
+From a square of size $s$ the new count is at least
+$\min(s+1-u_0,r+2)$ on success. Each pair costs at most $2\Lambda$.
+Induction on the number of pairs, allowing two missed gains per
+failed pair, yields at the end
+\[
+ r\ge \min\{s_0+j_0-u_0,\ r_0+2j_0\}-2u_0
+ \ge M-4u_0,\qquad \Delta_r\le k(1+8\Lambda).
+\]
+Restore the last $u_0$ pairs by interlacing, keeping this $r$.
+If $\sg_{M-\floor{k/2}}(B_M)<T_k$, at least $k/4$ of the retained
+values each contribute more than $\log(\eta_0/T_k)$, contradicting
+\eqref{eq:paymentgap}.
+\end{proof}
+
+\guide{See \lean{DivDeficit}, \lean{DivSoftInsertion}, \lean{DivProbe},
+\lean{DivIncrement}, \lean{DivPaired}, \lean{DivDeterministic} and
+\lean{DivPayments}. The Lean index for the singular value in
+\eqref{eq:probe} is zero-based.}

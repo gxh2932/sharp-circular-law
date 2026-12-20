@@ -1,0 +1,207 @@
+\section{Spread and the last singular value}\label{sec:spread}
+
+We first turn the count $m$ into a positive fraction of $N$. The
+statement for right vectors must give separation from every center,
+because adding a constant to all coefficients of a full row changes
+its evaluation by a deterministic amount.
+
+\begin{lem}[Uniform spread]\label{lem:spread}
+In the setting of Section~\ref{sec:geometry}, with probability $1-o(1)$
+the following conclusions hold for every vector $x$ with at least $h$
+coordinates of modulus at least $a$.
+\begin{enumerate}
+\item If $\|Bx\|_2\le\sqrt d\,R$, then for each $w\in\C$ at least
+$t$ coordinates satisfy $|x_j-w|\ge R/\sqrt N$.
+\item For square $B$, if $\|B^*x\|_2\le\sqrt d\,R$, at least
+$t$ coordinates satisfy $|x_j|\ge R/\sqrt N$.
+\end{enumerate}
+For the minimum application at $\alpha N\le d\le N/2$, the same
+claims hold with $h=m=1$, $u=1/(100N)$, $a=45u$, residual threshold
+$u/2$ and output threshold $u/(2N)$.
+\end{lem}
+
+\begin{proof}
+First take $d\le\alpha N$. By \eqref{eq:margin} and
+Lemma~\ref{lem:grow} at least $m$ coordinates have modulus at least
+$64u$. In the second assertion use $w=0$. In the first assertion we
+claim that for each $w$, at least $m$ coordinates have
+$|x_j-w|\ge9u$. For $|w|\le36u$ the claim follows at once.
+Otherwise suppose a set $S$ of size $m$ contains all these deviations.
+By Lemma~\ref{lem:geom}, at most $8m(d+D_m)$ rows meet this set.
+Here $D_m\le256+\log d\le d$ and $dm\le2\alpha N$.
+At most $m$ more rows have their diagonal positions in $S$.
+The expected number of rows with fewer than $d/2$ visible hits is
+at most $2s(N-b)/N=o(N)$. Thus with probability tending to one,
+uniformly in $S$, at least $N/2$ rows avoid both exceptions and
+have at least $d/2$ hits. In these outputs the residual has modulus at
+least
+\[
+ (d/2-|\zeta|)|w|-(d+|\zeta|)\,9u>u .
+\]
+This contradicts the squared residual bound $hu^2/D_h^2\le tu^2$.
+For the denser minimum case all columns are visible, and a single
+coordinate of modulus at least $45u$ exists by assumption. If every deviation
+is below $9u$, then $|w|>36u$ and the same estimate applies to every row.
+
+\smallhead{The exceptional coordinates}
+Use $\delta=u/(2D_*)$ in the sparse case and $\delta=u/(2N)$ in the
+denser case. A failure produces two sets $S\subseteq T$, of sizes
+$m$ and $t$, such that
+\[
+ |x_j-w|\ge9u \quad(j\in S),\qquad
+ |x_j-w|\le\delta\quad(j\notin T).
+\]
+This follows by adding labels if necessary, since $\delta\ge R/\sqrt N$
+in the sparse case. The center is zero on the left. We have
+$\|Qx\|_2^2\le tu^2$ in all cases.
+For fixed $S,T$ we describe independent fair bits affecting distinct
+outputs. The candidate $x$, including its large coordinates, is allowed
+to depend on all of them.
+
+\smallhead{Right vectors}
+Match each label of $S$ to a different visible label outside $T$.
+In each row hitting the $2m$ labels exactly once leave the orientation
+of that hit unexposed. Each row is eligible with probability at least
+$dm/N$ by the singleton bound. For $m=1$, $2d\le N$, use the exact
+probability $2d(N-d)/(N(N-1))\ge d/N$. A binomial lower-tail bound gives
+at least $dm/4$ eligible rows except with probability at most
+$e^{-dm/16}$ for large $N$. Each bit changes the output by at least
+$9u-\delta\ge8u$. In the orientation used as the reference, replacing
+all coordinates outside $T$ by $w$ changes it by at most
+$(d+|\zeta|)\delta\le u$.
+\smallhead{Left vectors}
+In the sparse case group the visible population into disjoint pairs,
+leaving at most one singleton, and give each hidden label its own box.
+Use \eqref{eq:boxes} for the $m$ rows in $S$. More than $7dm/8$
+boxes have a single incidence from these rows except with probability
+at most $e^{-dm/16}$. Discard hidden and unpaired labels, numbering
+at most $N-s+1\le dm/4$ eventually. Also discard pairs whose total
+load from all rows exceeds $D_*$. At most $sd/D_*\le dm/8$ pairs
+are lost this way. At least $dm/2$ pairs remain. In each leave the
+orientation of its sole incidence from $S$ unexposed. Use its first
+column as an output. Reversal changes it by a coordinate of modulus
+at least $9u$. The approximation error at that output is at most
+$(D_*+|\zeta|)\delta\le u$.
+
+In the denser case expose the single row in $S$ by choosing $d$ disjoint
+ordered pairs uniformly and drawing one endpoint of each by fair bits.
+Permutation symmetry gives a uniform $d$-subset. The second endpoints
+provide $d$ distinct outputs with changes of at least $9u$, and the error
+is at most $(N+|\zeta|)\delta\le u$.
+
+These choices of bits are legitimate before asking whether $x$ exists.
+The pair counts, other entries and loads used to select pairs are
+preserved by any subset of the reversals. The row law is uniform on each
+resulting set of orientations, including when several reversals occur in
+one row. We use no conditioning on spread or an approximate kernel.
+
+\smallhead{Predicting the bits}
+For each selected output evaluate its reference orientation on the
+approximation that agrees with $x$ on $T$ and is $w$ elsewhere.
+If its true residual has modulus at most $u$, the reference response
+has modulus at most $2u$ for a zero bit and at least $6u$ for a one bit.
+The test whether a signed real or imaginary part exceeds $5u/2$ therefore
+predicts the bit correctly except on at most $t$ outputs.
+
+We recall an elementary counting bound used again below. In $v$ real
+parameters, $b_0$ affine comparisons of the form $f_j(x)>c_j$ give at
+most $\sum_{j=0}^v\binom{b_0}j$ patterns. Indeed the patterns split by
+the last hyperplane are realized on that hyperplane, by linear
+interpolation inside each set of previous comparisons. Induction on the
+number of tests and the dimension proves the bound, with constant tests
+giving no split. This proof includes equality on the non-strict side.
+For any $\lambda\ge0$ the sum is bounded by
+$\exp(b_0e^{-\lambda}+\lambda v)$, by expanding $(1+e^{-\lambda})^{b_0}$.
+
+There are at most $4N$ comparisons in $2t+2$ real parameters.
+For $j_0\ge dm/4$ independent fair bits the probability of any such
+prediction with at most $t$ errors is consequently bounded by
+\[
+ \exp\{5Ne^{-\lambda}+\lambda(3t+2)-j_0\log2\}.
+\]
+We used the same counting bound for the Hamming ball. Set
+$\lambda=512$. There are at most $\binom Nt2^t$ choices for $S,T$.
+The logarithm of this count is at most
+$Ne^{-512}+(512+\log2)t$. As $t=\ceil{\beta N}$,
+$dm\ge\alpha N$, and $\beta/\alpha=e^{-256}$, this union cost and
+the positive terms of the last display are less than $dm/64$ for
+large $N$. Summing also the probabilities of too few eligible tests
+proves the lemma.
+\end{proof}
+
+\guide{See \lean{DivCenterSpread}, \lean{DivPatterns},
+\lean{DivComplexTests}, \lean{DivCoinPrediction}, \lean{DivCompressed},
+\lean{DivRowCompression}, \lean{DivColumnCompression} and
+\lean{DivWideProbability}. The denser case uses \lean{DenseRight},
+\lean{DenseLeft} and \lean{DenseSpread}.}
+
+\begin{lem}[Scalar tests]\label{lem:little}
+Let $v>0$, take $d\ge1$ in part (1), and allow a deterministic
+translation of each random sum.
+\begin{enumerate}
+\item If at least $\beta N$ of the $N$ coefficients $a_j$ lie at
+distance at least $v$ from each given center, then a uniform
+$d$-subset sum with $2d\le N$ lies in a prescribed disk of radius
+$v/8$ with probability $O_\beta(d^{-1/2})$.
+\item For independent Bernoulli variables with parameters $p_i\le1/2$,
+if $\sum_{i:|a_i|\ge v}p_i\ge H\ge1$, the sum with coefficients
+$a_i$ lies in a prescribed disk of radius $v/8$ with probability
+$O(H^{-1/2})$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+In part (1) bounded values of $d$ can be absorbed into the constant
+depending on $\beta$. For sufficiently large $d$ use the paired
+representation above. Consider
+only the first $\floor{\beta d/4}$ pairs. Conditional on past pairs
+and the first endpoint of a new pair, its other endpoint differs in
+coefficient by at least $v$ with probability at least $\beta/2$.
+Indeed at most $\beta N/2$ labels have been used at this stage.
+Thus at least $c_\beta d$ independent fair bits with such differences
+are available except with probability $e^{-c_\beta d}$, for some
+$c_\beta>0$. This follows by the ordinary binomial lower-tail bound,
+dominating from below with independent uniforms at the successive draws.
+For the second part realize each bit as the product of an independent
+fair bit and an independent Bernoulli variable of mean $2p_i$. At
+least $H$ relevant bits are active except with probability $e^{-cH}$.
+
+Condition on all remaining data. At least half of the eligible differences
+have a common real or imaginary projection of absolute value at least
+$v/\sqrt2$. Fix the other bits and reverse signs as needed to make
+these real increments positive. Subsets giving projected sums in an
+interval of length $v/4$ form an antichain. For $j$ such increments
+the fraction of subsets in an antichain is at most
+$2^{-j}\binom{j}{\floor{j/2}}=O(j^{-1/2})$, by counting maximal
+chains. This proves both estimates. The formal development uses its
+existing scalar small-ball inequalities, with constants adjusted to
+the chosen radius.
+\end{proof}
+\begin{proof}[Proof of \eqref{eq:min}]
+Use $N=n$ and $h=1$. Let $\delta_0=R/\sqrt n$ in the sparse
+case and $\delta_0=u/(2n)$ otherwise. In both cases
+$\tau<\delta_0^2/8$ eventually and $\tau$ is below the applicable
+residual threshold. Every unit vector has a coordinate of modulus at
+least $1/\sqrt n$, sufficient to start the lemma.
+
+If $\sg_n(A)\le\tau$, take a left unit vector $x$ with
+$\|A^*x\|_2\le\tau$. Except on the left spread failure event there
+are at least $\beta n$ indices with $|x_i|\ge\delta_0$. For each of
+them row $i$ is within $\tau/\delta_0<\delta_0/8$ of the span of
+the other rows. This follows by dividing the linear combination
+given by $x$ by its coefficient at $i$.
+
+For a fixed $i$ put that index last by simultaneously permuting rows
+and columns. Choose a unit right null vector of the remaining
+$(n-1)$ by $n$ matrix using only these rows. By the rectangular spread
+bound its coordinates satisfy Lemma~\ref{lem:little}(1) with
+$v=\delta_0$ except with probability $o(1)$. The omitted row is
+independent. Its evaluation on the normal therefore has modulus at
+most $\delta_0/8$ with probability $o(1)$, including the deterministic
+shift. The expected fraction of close rows is $o(1)$. Markov's
+inequality finishes the proof without a factor $n$ in the error.
+\end{proof}
+
+\guide{The leave-one-row argument is in \lean{DivLeaveOne},
+\lean{DivMinimumTransfer}, \lean{DivTerminal} and \lean{DenseMinimum}.
+All choices of subspaces and vectors based on the visible data are made
+on finite sample spaces.}

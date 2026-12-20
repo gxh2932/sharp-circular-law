@@ -1,0 +1,161 @@
+\section{Growth from a small set of coordinates}\label{sec:geometry}
+
+In a population $[N]$, let $P$ be the indicators of $s$ independent
+uniform $d$-subsets restricted to $b$ distinct visible labels, listed
+in a fixed order. We use $b=s$ or $s+1$, with $b\le N$. Put
+\[
+ B=P-\zeta I_{s,b},\qquad (I_{s,b})_{ij}=\one_{\{i=j\}}.
+\]
+Reindexing the population is harmless. The diagonal in this notation
+matches a row to the visible label in the corresponding position.
+In the rectangular case one column has no matching row.
+
+\smallhead{Parameters for the two applications}
+Write $\alpha=e^{-256}$, $\beta=e^{-512}$, $G=10^{12}$.
+Throughout this section assume $e^{256}\le d\le\alpha N$,
+$1\le|\zeta|\le d/16$. Use a starting count $h$ in one of two ways.
+\begin{itemize}
+\item For the minimum take $h=1$, $N=n$, and $(s,b)=(n,n)$ or $(n-1,n)$.
+\item For a growing prefix take $K\le k<q$, $d\le\capd$,
+      $n-12k\le s\le N\le n$ and $h=\floor{k/10^6}$.
+\end{itemize}
+All asymptotic bounds here and in the induction are uniform over these
+choices and any fixed ordering of the visible labels. In both applications
+$h/N\to0$, $s/N\to1$, $4(N-s)\le dh$ eventually, and for
+$D_\ell=\log(N/\ell)$ we have $\log d\le16D_h$ eventually.
+For the prefix case these follow from $n/k\ge d^{1/8}/2$,
+$h\ge k/(2\cdot10^6)$ and $d\to\infty$.
+Set $m=\ceil{\alpha N/d}$, $t=\ceil{\beta N}$.
+Then $\alpha N\le dm\le2\alpha N$ and $m\le t$ eventually.
+
+\begin{lem}[Incidences and witnesses]\label{lem:geom}
+With probability $1-o(1)$ the following statements hold simultaneously.
+\begin{enumerate}
+\item Every nonempty set $T$ of population labels receives at most
+$8|T|(d+D_{|T|})$ incidences from the $s$ rows.
+\item For every set $S$ of $\ell$ visible columns, $h\le\ell\le m$,
+there are at least $F_\ell=d\ell/D_\ell^2$ rows of one of two types.
+Either the row is unmatched to $S$ and hits $S$ once, or it is matched
+to $S$ and misses $S$.
+\item For square $B$, every set $S$ of $\ell$ rows in the same size
+range has at least $F_\ell$ visible columns outside its matched positions
+which receive exactly one incidence from $S$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For a fixed $T$ with $a$ labels write $Y$ for its incidence count.
+In a single row any $j$ prescribed positions are all selected with
+probability at most $(d/N)^j$. Expanding the product of
+$1+(e-1)\one_{\{\text{selected}\}}$ over $T$ and multiplying over rows
+gives $\E e^Y\le\exp((e-1)ad)$. The union bound over
+$\binom Na\le(eN/a)^a$ choices leaves a bound at most
+$N^{-3}e^{-2ad}$ at each size, since $a(1+\log(N/a))\ge\log N$.
+Summation gives the first assertion.
+
+Fix a column set of size $\ell$. Let $j$ be the number of its matched
+positions, so $j=\ell$ or $\ell-1$. Put $p=d\ell/N$ and
+$\lambda=\log(1/p)$. A matched row fails its test with probability
+at most $p$. An unmatched row has singleton probability at least
+\[
+ p\left(1-\frac{(d-1)(\ell-1)}{N-1}\right)\ge p/2 .
+\]
+This follows by specifying the hit and using a union bound on the
+remaining draws. For the number $W$ of successful tests, apply Markov's
+inequality to $e^{-\lambda W}$ and use independence across rows.
+\[
+ \PP(W<F_\ell)
+ \le e^{\lambda F_\ell}(2p)^j\exp(-(s-j)p/4).
+\]
+For fixed $j$ there are at most $\binom{s}{j}$ possible $S$.
+The product of this count and $(2p)^j$ is at most $(4ed)^j$,
+also when $j=0$. Now $\lambda F_\ell\le d\ell/D_\ell$,
+$D_\ell\ge255$ and $s-j\ge 3N/4$ eventually.
+The bound summed over sets at this size is at most
+$2e^{-d\ell/16}$ for large $n$. The factor $(2p)^j$ pays for the
+choice of matched labels even if $d$ grows much more slowly than
+$\log N$. Summing over $\ell$ proves the second assertion.
+For the last assertion, group the population into boxes of size one or
+two. Use singletons for the present proof and retain the paired version
+for Section~\ref{sec:spread}. For fixed $\ell$ let
+$v_0=\floor{15d\ell/16}$. The probability that some $\ell$ rows hit at
+most $v_0$ boxes is at most
+\begin{equation}\label{eq:boxes}
+ \binom{s}{\ell}\binom{N}{v_0}(2v_0/N)^{d\ell}.
+\end{equation}
+Indeed the rows must lie in the union of the chosen boxes. Its size is
+at most $2v_0$ and sampling without replacement only decreases the
+probability of confinement. With $x=N/(d\ell)\ge e^{255}$ the log of
+\eqref{eq:boxes} divided by $d\ell$ is bounded by
+\[
+ \frac{\log(edx)}{d}+\frac{15}{16}\log(16ex/15)+\log(15/(8x))<-1/16 .
+\]
+Here we enlarged $v_0$ to $15d\ell/16$ in the increasing upper bound.
+Thus, except on a summably small event, more than $7d\ell/8$ boxes
+have exactly one incidence. With singletons discard at most $N-s+\ell$
+labels. The bound $4(N-s)\le dh$ gives the result.
+The box argument also applies separately at $\ell=m$ if $m<h$.
+\end{proof}
+
+\begin{lem}[Growth to $m$ coordinates]\label{lem:grow}
+Take $Q=B$ or, in the square case, $Q=B^*$. Put
+\[
+ C=640^2,\quad J=\ceil{4C D_h^4}+1,\quad
+ \gamma=\left(\frac{h}{dN}\right)^{7J},\qquad
+ a=\frac{h}{64N\sqrt N},\quad u=\frac{a\gamma}{64}.
+\]
+On the event of Lemma~\ref{lem:geom}, any $x$ with at least $h$
+coordinates of modulus at least $a$ and
+$\|Qx\|_2^2\le h u^2/D_h^2$ has at least $m$ coordinates of modulus
+at least $64u$.
+\end{lem}
+\begin{proof}
+Suppose $\ell$ coordinates have modulus at least $y\ge a\gamma$,
+where $h\le\ell<m$. Take their full set $S$. Each of the $F_\ell$
+or more witness outputs receives a contribution from $S$ of modulus
+at least $y$, by uniqueness or by $|\zeta|\ge1$.
+We claim at least
+\[
+ g=\ceil{\frac{F_\ell}{C(d+D_\ell)}}
+\]
+other coordinates have modulus at least $y'=y(h/(dN))^7$.
+
+Otherwise the set of additional such coordinates has size
+$b_0< F_\ell/(C(d+D_\ell))=:b_1$. If $b_0>0$, the number of
+outputs touched by that set, including its diagonal, is at most
+$9 b_0(d+\log(N/b_0))$. For $Q=B^*$ use the deterministic row
+degree bound $d$ in place of the column estimate. The last display
+is at most $F_\ell/4$. Indeed $b\mapsto b(d+\log(N/b))$ is increasing
+for $b\le N$ and
+\[
+ \log(N/b_1)=D_\ell+\log C+2\log D_\ell+\log(1+D_\ell/d).
+\]
+The same output bound holds trivially when $b_0=0$.
+The coordinates of modulus below $y'$ can contribute at most $2dNy'$
+in total absolute value over all outputs. This is at most $F_\ell y/8$,
+since $F_\ell\ge dh/D_h^2$ and $N/h=e^{D_h}$.
+Consequently at least $F_\ell/2$ witnesses still have residual modulus
+at least $y/2$. This contradicts
+$\|Qx\|_2^2\le h u^2/D_h^2<F_\ell y^2/8$.
+
+At each iteration the count therefore increases by a factor at least
+$1+1/(2C D_h^3)$. Its logarithm increases by at least $1/(4C D_h^3)$.
+One must reach $m$ within $J$ iterations, during which the threshold
+never drops below $a\gamma$. If $h\ge m$ the claim holds immediately.
+\end{proof}
+
+The exponent five in the final minimum estimate comes from the four
+powers of $D_h$ in $J$ and one in the logarithmic cost per iteration.
+More precisely, $\log d\le16D_h$ gives $-\log\gamma\le 2\cdot10^8 D_h^5$.
+Put $D_*=8d/\alpha$ and $R=\exp(-10^9D_h^5)$. Then
+\begin{equation}\label{eq:margin}
+ R/\sqrt N\le u/(2D_*),\qquad dR^2\le h u^2/D_h^2 .
+\end{equation}
+For example $u\sqrt N=\gamma e^{-D_h}/4096$,
+$2D_*\le e^{512D_h}$ and $d(N/h)D_h^2\le e^{1024D_h}$,
+which give both inequalities.
+
+\guide{The witness and volume estimates are in \lean{DivWitnessTilt},
+\lean{DivRightExpansion}, \lean{DivLeftExpansion} and \lean{DivVolume}.
+The deterministic iteration in \lean{DivGrowth} uses the graph lemmas
+from the earlier project. See \lean{DivGrowthLog} and
+\lean{DivRadiusBounds} for \eqref{eq:margin}.}

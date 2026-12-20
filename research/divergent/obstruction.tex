@@ -1,0 +1,71 @@
+\section{The two endpoints and the shift zero}\label{sec:obstruction}
+
+\begin{prop}[A finite obstruction]\label{prop:flat}
+Let $D$ be a natural number and $\rho=e^{-2D}/8$. Suppose
+$\min(d,n-d)\le D$, $n\ge 2D$ and $\rho n\ge1$. Then
+\[
+ \PP\{\BL(\mu_X,\circmeas)>\rho^2\}\ge4\rho.
+\]
+\end{prop}
+\begin{proof}
+If $d\le D$, count all-zero columns. If $n-d\le D$, count all-one
+columns. In either case let $Y$ denote the count of the chosen type.
+Each column has the chosen type with probability at least
+$(1-D/n)^n\ge e^{-2D}=8\rho$, by independence across rows and
+$\log(1-x)\ge-2x$ on $[0,1/2]$. Since $Y\le n$,
+\[
+ 8\rho n\le\E Y\le4\rho n+n\PP(Y\ge4\rho n).
+\]
+On the indicated event the restriction to those column directions
+has rank at most one. Hence zero has algebraic multiplicity at least
+$Y-1\ge3\rho n$. The test $f(w)=(\rho-|w|)_+$ is admissible.
+Its integral against $\mu_X$ is at least $3\rho^2$ and against the disk
+is at most $\rho^3$. The difference exceeds $\rho^2$.
+\end{proof}
+A bounded subsequence of the smaller degree now contradicts convergence
+in probability. This proves necessity in Theorem~\ref{thm:main}.
+\guide{The column calculation, multiplicity bound, disk test and finite
+obstruction are in \lean{DivFlatProbability}, \lean{DivFlatColumns},
+\lean{DivTentTest} and \lean{DivAtomObstruction}.}
+
+\begin{prop}[Empty columns]\label{prop:empty}
+Let $Z$ count all-zero columns. Then
+\begin{equation}\label{eq:empty}
+ \mu:=\E Z=n(1-d/n)^n,\qquad \operatorname{Var} Z\le\mu.
+\end{equation}
+If $\log n-d\to\infty$, then $\mu\sim ne^{-d}\to\infty$ and
+$Z/\mu\Prob1$. If $d\to\infty$, then $Z/n\Prob0$.
+If $d-\log n\to\infty$, then $\PP(Z>0)\to0$.
+\end{prop}
+\begin{proof}
+Write $Z=\sum_j I_j$ with $I_j$ the empty-column indicator.
+A row misses $j$ with probability $1-d/n$. For distinct $j,\ell$ and
+$n\ge2$, the probability of missing both in one row is
+\[
+ \frac{(n-d)(n-d-1)}{n(n-1)}
+ \le(1-d/n)^2 .
+\]
+Raising to the power $n$ gives nonpositive pairwise covariances.
+Summing $\operatorname{Var} I_j\le\E I_j$ gives \eqref{eq:empty}.
+For $2d\le n$, one has
+\[
+ \exp(\log n-d-2d^2/n)\ \le\ \mu\ \le\ \exp(\log n-d).
+\]
+Indeed $e^{-x-2x^2}\le1-x$ for $0\le x\le1/2$, since
+$(1+x+2x^2)(1-x)\ge1$. The upper bound holds throughout the valid
+range. In the first regime $d\le\log n$ eventually, so $d^2/n=o(1)$
+and Chebyshev's inequality gives
+$\PP(|Z-\mu|\ge\varepsilon\mu)\le1/(\varepsilon^2\mu)$.
+The other assertions follow from Markov's inequality.
+\end{proof}
+
+For $\mu>0$, $\PP(\det X\ne0)\le\PP(Z=0)\le1/\mu$.
+This proves the singularity in Corollary~\ref{cor:singular}.
+See~\cite[Remark~1.7 and Proposition~8.1]{LLY} for the fixed-degree
+obstruction and empty-column threshold. Nonsingularity with high
+probability for $\min(d,n-d)\ge(1+\varepsilon)\log n$, $\varepsilon>0$
+fixed, is a separate result~\cite[Theorem~1.2]{FKS}.
+\guide{See \lean{VoidMoments}, \lean{VoidBounds}, \lean{VoidRate} and
+\lean{ZeroColumns}. In \lean{IteratedLogExamples} the sequence at index
+$k$ is the ceiling of $\log$ iterated $k+2$ times. Its ratio to every
+fixed positive power of the preceding iterated logarithm tends to zero.}

@@ -1,0 +1,146 @@
+\section{Removing an arbitrary vanishing regularization}\label{sec:loss}
+
+The proof used particular scales to establish the potential limit. We
+now control the aggregate logarithmic loss throughout a fixed interval
+whose length depends on the tolerance.
+
+For an invertible square matrix $B$ with singular values $s_i$, put
+\[
+ L_\eta(B)=\frac1{2n}\sum_{i=1}^n
+     \log\left(1+\frac{\eta^2}{s_i^2}\right),\qquad
+ D_T(B)=\frac1n\sum_{i:-\log s_i>T}(-\log s_i).
+\]
+Set both quantities to $+\infty$ at a singular matrix, even when
+$\eta=0$. For $\eta>0$ the loss equals
+$n^{-1}(F_\eta(B)-\log|\det B|)$ on the invertible event.
+
+\begin{theorem}[Aggregate loss]\label{thm:uniform}
+Fix $z\ne0$. Take either $B=X-zI$ with $\min(d,n-d)\to\infty$, or
+$B=M/\sqrt d-zI$ with $d\to\infty$ and $d=o(n)$.
+For every $\varepsilon>0$ there is an $r>0$ such that
+\begin{equation}\label{eq:remove}
+ \PP\left\{\sup_{|\eta|\le r}L_\eta(B)>\varepsilon\right\}
+ \longrightarrow0 .
+\end{equation}
+In fact, for any deterministic sequence of real parameters,
+\begin{equation}\label{eq:scaleiff}
+ L_{\eta_n}(B)\Prob0\qquad\Longleftrightarrow\qquad\eta_n\to0 .
+\end{equation}
+For every $\varepsilon>0$ there is also a $T_0>0$ such that for all
+$T\ge T_0$,
+\begin{equation}\label{eq:absolute}
+ \PP\left\{ \det B=0\ \text{or}\
+  \frac1n\sum_{i:|\log s_i|>T}|\log s_i|>\varepsilon \right\}
+ \longrightarrow0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The loss is nondecreasing in $|\eta|$. At a fixed $r>0$, for
+invertible matrices $B,B'$,
+\begin{align}\label{eq:compareloss}
+ L_r(B)\le L_r(B')&
+ +\frac1n|F_r(B)-F_r(B')|\notag\\
+ &+\left|\frac1n\log|\det B|-\frac1n\log|\det B'|\right|.
+\end{align}
+We can therefore transfer \eqref{eq:remove} from $B'$ to $B$ whenever
+both singularity probabilities vanish and the two differences on the
+right tend to zero in probability at every fixed positive $r$. Apply
+the property for $B'$ with tolerance $\varepsilon/4$ and bound the two
+differences at that radius by $\varepsilon/4$ each. No simultaneous
+comparison over a continuum of radii is required.
+
+\smallhead{Bernoulli reference}
+For $B'=Y/\sqrt d-zI$ the fixed-threshold argument following
+\eqref{eq:ui} gives a fixed $T>0$ with
+$\PP\{D_T(B')>\varepsilon/8\}\to0$. The iterated limit alone would
+be insufficient here. In \eqref{eq:gap} take
+$L=e^{-T}$ and $r=(\varepsilon/8)e^{-T}$. Then
+\[
+ L_r(B')\le r e^T+D_T(B')\le\varepsilon/4
+\]
+outside an event of vanishing probability. The positive part of
+$\log L-\log s$ is bounded by the tail summand for $s$.
+
+\smallhead{Sparse slices}
+Apply \eqref{eq:compareloss} with $B=M/\sqrt d-zI$ and the independent
+$B'$ just considered. The log determinants have the same limit by
+\eqref{eq:bern} and \eqref{eq:sparselimit}. In the raw comparison the
+radius is now $\sqrt d\,r$. The row argument for \eqref{eq:ridgecost}
+holds at every positive radius. Its bound on the normalized difference
+is $576\sqrt{\log(ed)}/(\sqrt d\,r)=o(1)$, and the common scaling cancels.
+This gives \eqref{eq:remove} for degree normalization.
+
+\smallhead{Variance normalization}
+For $2d\le n$ use $B=H_d$ and $B'=H_a'$ from
+Section~\ref{sec:finish}, at the same fixed $r$ in normalized units.
+Their ordinary log determinants divided by $n$ converge in probability
+to $\U(z)$. The comparison bound for the regularized potentials still
+vanishes, since $r\ge d^{-7/24}$ eventually and each cost in that
+bound is nonincreasing in the radius. This transfers the result up to
+half density.
+
+For $2d>n$, use $B=X-zI$ and $B'=X'-zI$ from \eqref{eq:exchange}.
+The normalized log determinants agree up to $\log(2n)/n$ whenever
+they are finite, and the singularity events coincide for large $n$.
+The constant-row-sum comparison of Section~\ref{sec:finish} gives
+\[
+ \frac1n |F_r(B)-F_r(B')|\le
+ \frac1n\log\frac{r+|z|+n}{r}\longrightarrow0 .
+\]
+The singular values of $B'$ are those of the unsigned complement
+shifted by $-z$. Choose the smaller of the two radii for $\pm z$ at
+degree $\min(d,n-d)$, using tolerance $\varepsilon/4$ for the reflected
+case. This works even if the density crosses $1/2$ infinitely often.
+
+\smallhead{Negative logarithms}
+Choose $r$ in \eqref{eq:remove} for tolerance $\varepsilon/2$.
+For $-\log s>T\ge1+2|\log r|$,
+\[
+ \frac12\log(1+r^2/s^2)\ \ge\ \log r-\log s
+ \ \ge\ \frac12(-\log s).
+\]
+Thus $D_T(B)\le2L_r(B)$. In particular the negative tail exceeds
+$\varepsilon$ with probability tending to zero.
+
+\smallhead{A uniform first moment}
+Write $K=4+2|z|^2$ and $H=1+2K$. For all sufficiently large $n$ and
+every sample in either normalization,
+\begin{equation}\label{eq:first}
+ \frac1n\sum_i s_i\le H.
+\end{equation}
+For degree normalization and for variance normalization up to half
+density, $\|B\|_{\HS}^2\le Kn$. Sum $s_i\le1+s_i^2$. For larger degrees
+in the variance normalization, $\|B\|_{\HS}^2\le Kn^2$ since $v\ge1$
+eventually. This gives $s_1\le Kn$. The complement matrix $B'$ at
+the reflected shift, with overall sign reversed, differs from $B$
+by a constant-entry matrix. Singular-value interlacing gives
+$s_{i+1}(B)\le s_i(B')$ for $1\le i<n$. Indeed, in the minimax
+principle restrict to the kernel of the difference, losing at most
+one dimension. The smaller-degree bound applies to $B'$. This proves
+\eqref{eq:first}, even when $d/n\to1$ and the second moment is unbounded.
+
+\smallhead{Positive logarithms}
+When $\log s>T>0$, we have $T\log s\le(\log s)^2\le4s$ by applying
+$\log u\le u-1$ to $\sqrt{s}$. Thus the contribution from the positive
+tail is bounded deterministically by $4H/T$. Taking $T\ge8H/\varepsilon$
+and using the negative tail estimate with tolerance $\varepsilon/2$
+proves \eqref{eq:absolute}.
+
+\smallhead{Necessity of a vanishing radius}
+At least half the singular values satisfy $s_i\le2H$. Hence if
+$|\eta|\ge r>0$ then
+\[
+ L_\eta(B)\ \ge\ \tfrac14\log\bigl(1+r^2/(2H)^2\bigr)>0 .
+\]
+This holds also at a singular matrix by convention. Any subsequence
+on which $|\eta_n|$ stays above a positive constant therefore prevents
+convergence to zero. The other implication of \eqref{eq:scaleiff}
+follows from \eqref{eq:remove}.
+\end{proof}
+
+\guide{See \lean{LossBernoulli}, \lean{LossCompare}, \lean{LossSparse},
+\lean{LossCost}, \lean{LossHalf}, \lean{LossExchange}, \lean{LossFull},
+\lean{LossFormula}, \lean{LossTail} and \lean{RegularizationLaw}.
+For both signs and the converse see \lean{LossEnergy}, \lean{LossMoment},
+\lean{LossAbsolute}, \lean{LossLower} and \lean{LossCriterion}.}
