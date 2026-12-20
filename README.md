@@ -2,7 +2,7 @@
 
 **Griffin P. Hurt · Preprint v1.0 · December 20, 2026**
 
-[Read the paper](research/divergent/divergent.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25457726) · [alphaXiv](https://www.alphaxiv.org/abs/2612.sharp-circular-law) · [Examples](research/divergent/RESULTS.md) · [Proof map](research/divergent/REVIEW_MAP.md) · [Lean instructions](formalization/README.md) · [BibTeX](citation.bib)
+[Research page](https://gxh2932.github.io/sharp-circular-law/) · [Read the paper](research/divergent/divergent.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25457726) · [alphaXiv](https://www.alphaxiv.org/abs/2612.sharp-circular-law) · [Examples](research/divergent/RESULTS.md) · [Proof map](research/divergent/REVIEW_MAP.md) · [Lean instructions](formalization/README.md) · [BibTeX](citation.bib)
 
 Choose exactly $d$ ones uniformly and independently in each row of an $n$ by $n$
 matrix $M$. The diagonal is eligible and the column sums are unrestricted.
@@ -29,6 +29,8 @@ To compile the [manuscript](research/divergent/divergent.tex) with Tectonic, run
 in the source. No external bibliography or earlier repository is needed.
 
 ## Earlier work
+
+[Logarithmic-degree research page](https://gxh2932.github.io/circular-law-independent-row-slices/) · [Earlier repository](https://github.com/gxh2932/circular-law-independent-row-slices)
 
 The [earlier preprint](https://doi.org/10.5281/zenodo.23289935) assumes $C_*\log n\le d=o(n)$ for a sufficiently
 large constant. The present work removes this lower bound and gives the
