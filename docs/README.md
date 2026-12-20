@@ -5,6 +5,9 @@ The workflow in `.github/workflows/pages.yml` copies the listed static files,
 the BibTeX file and the published manuscript to the same directory. The PDF
 is available at `paper.pdf` without a viewer or sign-in.
 
+Keep the Google Search Console verification tag in the HTML head so Google
+can recheck ownership of this URL prefix. The sitemap lists the page and PDF.
+
 For a revision, check the title, author, dates, version, DOI, abstract and links
 in the HTML, structured data, citation files and both sitemap formats. Keep the
 PDF at the URL in `citation_pdf_url`. The repository's v1.0 release is frozen.
