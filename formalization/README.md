@@ -2,7 +2,7 @@
 
 The [direct formulation](SharpStatement.lean) models a uniformly chosen
 Boolean matrix by counting matrices with exactly $d$ ones per row. The
-[statement guide](SHARP_STATEMENT_REVIEW.md) explains the 12 propositions.
+[statement guide](SHARP_STATEMENT_REVIEW.md) explains the 13 propositions.
 [PlainModel.lean](PlainModel.lean) imports only mathlib. In
 [Comparison.lean](Comparison.lean), the proof terms from the direct
 formulation check against those propositions without conversion lemmas.
@@ -56,6 +56,7 @@ LEAN_NUM_THREADS=1 lake env leanchecker --fresh --verbose SharpStatement
 
 - [SharpCriterion](CircularLaw/SharpCriterion.lean) for the exact condition and fixed shifts.
 - [ZeroColumns](CircularLaw/ZeroColumns.lean) and [IteratedLogExamples](CircularLaw/IteratedLogExamples.lean) for singular examples.
+- [SublinearNullity](CircularLaw/SublinearNullity.lean) for the degree choice and kernel bound in Corollary 1.4.
 - [LossCriterion](CircularLaw/LossCriterion.lean) for regularization.
 - [Sparse case](DIVERGENT_PROOF.md) and [all densities](DENSE_PROOF.md) for the proof strategy.
 - [Results and source locations](../research/divergent/REVIEW_MAP.md) and the [release checks](../verification/README.md) for scope and reproducibility.

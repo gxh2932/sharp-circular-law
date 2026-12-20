@@ -2,3 +2,4 @@ import CircularLaw.SharpCriterion
 import CircularLaw.SparseCriterion
 import CircularLaw.IteratedLogExamples
 import CircularLaw.LossCriterion
+import CircularLaw.SublinearNullity

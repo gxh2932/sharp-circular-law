@@ -78,6 +78,14 @@ def singular : Prop :=
     converges d ∧ Tendsto (fun n => probability (n := n) (d := d n)
       (fun A => (raw A).det ≠ 0)) atTop (𝓝 0)
 
+def sublinear_nullity : Prop :=
+  ∀ (k : ℕ → ℕ) (_hk : ∀ᶠ n in atTop, 0 < k n)
+    (_hs : Tendsto (fun n => (k n : ℝ) / n) atTop (𝓝 0)),
+    ∃ d : ℕ → ℕ, (∀ᶠ n in atTop, 0 < d n ∧ d n < n) ∧ Tendsto d atTop atTop ∧
+      Tendsto (fun n => (d n : ℝ) / n) atTop (𝓝 0) ∧ converges d ∧
+      Tendsto (fun n => probability (n := n) (d := d n)
+        (fun A => k n ≤ Module.finrank ℂ (LinearMap.ker (raw A).toLin'))) atTop (𝓝 1)
+
 def aggregate : Prop :=
   ∀ (d : ℕ → ℕ)
     (_h : Tendsto (fun n => min (d n) (n - d n)) atTop atTop)

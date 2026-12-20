@@ -69,3 +69,20 @@ fixed, is a separate result~\cite[Theorem~1.2]{FKS}.
 \lean{ZeroColumns}. In \lean{IteratedLogExamples} the sequence at index
 $k$ is the ceiling of $\log$ iterated $k+2$ times. Its ratio to every
 fixed positive power of the preceding iterated logarithm tends to zero.}
+
+\begin{proof}[Proof of Corollary~\ref{cor:nullity}]
+For all sufficiently large $n$, take
+$d=\lfloor\tfrac12\log(n/k)\rfloor$. Then $d\to\infty$ and
+$d\le\tfrac12\log n$, so Theorem~\ref{thm:main} gives the circular
+limit. Since $\log n-d\to\infty$, Proposition~\ref{prop:empty} gives
+\[
+ \frac{\mu}{k}\sim\frac{n}{k}e^{-d}
+ \ge \sqrt{\frac{n}{k}}\longrightarrow\infty,
+ \qquad Z/\mu\Prob1.
+\]
+Thus $\PP\{Z\ge k\}\to1$. Each empty column contributes a distinct
+coordinate vector to $\ker M$, so $\dim_{\C}\ker M\ge Z$.
+\end{proof}
+\guide{In \lean{SublinearNullity}, \lean{nullityDegree} gives the
+displayed choice. The proof uses the eventual bound $\mu\ge2k$
+and the relative concentration estimate.}

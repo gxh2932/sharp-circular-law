@@ -1,6 +1,6 @@
 # Review map for the sharp degree criterion
 
-This index covers the 19 labeled results in the [preprint](divergent.pdf).
+This index covers the 20 labeled results in the [preprint](divergent.pdf).
 The first column leads to the mathematical statement in the TeX source.
 The second leads to selected Lean declarations. Line anchors refer to the
 source snapshot. For the probability space, normalization and quantifier
@@ -15,9 +15,10 @@ This index does not certify the natural-language exposition.
 
 | Preprint statement | Lean declarations | What to check |
 |---|---|---|
-| [1.1 · Exact degree criterion](divergent.tex#L106) | [`circular_law_iff`](../../formalization/CircularLaw/SharpCriterion.lean#L66), [`circular_law_iff_both`](../../formalization/CircularLaw/SharpCriterion.lean#L71), [`sparse_circular_law_iff`](../../formalization/CircularLaw/SparseCriterion.lean#L20), [`SharpStatement.sharp`](../../formalization/SharpStatement.lean#L172) | Direct check. The library also covers boundary degrees with a totalized inverse. The preprint and the direct statement assume eventual interior degrees. |
-| [1.2 · Every fixed nonzero shift](divergent.tex#L123) | [`shifted_log_determinant_limit`](../../formalization/CircularLaw/SharpCriterion.lean#L42), [`SharpStatement.shifted`](../../formalization/SharpStatement.lean#L178) | Direct check at each fixed nonzero complex shift. The deviation event includes a zero determinant. |
-| [1.3 · A singular matrix with a circular limit](divergent.tex#L134) | [`singular_circular_law`](../../formalization/CircularLaw/ZeroColumns.lean#L91), [`iterated_log_singular_circular_law`](../../formalization/CircularLaw/IteratedLogExamples.lean#L69), [`SharpStatement.singular`](../../formalization/SharpStatement.lean#L195) | Direct check. The raw and normalized determinants vanish together at interior degrees. |
+| [1.1 · Exact degree criterion](divergent.tex#L108) | [`circular_law_iff`](../../formalization/CircularLaw/SharpCriterion.lean#L66), [`circular_law_iff_both`](../../formalization/CircularLaw/SharpCriterion.lean#L71), [`sparse_circular_law_iff`](../../formalization/CircularLaw/SparseCriterion.lean#L20), [`SharpStatement.sharp`](../../formalization/SharpStatement.lean#L172) | Direct check. The library also covers boundary degrees with a totalized inverse. The preprint and the direct statement assume eventual interior degrees. |
+| [1.2 · Every fixed nonzero shift](divergent.tex#L125) | [`shifted_log_determinant_limit`](../../formalization/CircularLaw/SharpCriterion.lean#L42), [`SharpStatement.shifted`](../../formalization/SharpStatement.lean#L178) | Direct check at each fixed nonzero complex shift. The deviation event includes a zero determinant. |
+| [1.3 · A singular matrix with a circular limit](divergent.tex#L136) | [`singular_circular_law`](../../formalization/CircularLaw/ZeroColumns.lean#L91), [`iterated_log_singular_circular_law`](../../formalization/CircularLaw/IteratedLogExamples.lean#L69), [`SharpStatement.singular`](../../formalization/SharpStatement.lean#L195) | Direct check. The raw and normalized determinants vanish together at interior degrees. |
+| [1.4 · Arbitrarily large sublinear nullity](divergent.tex#L146) | [`zero_columns_le_nullity`](../../formalization/CircularLaw/SublinearNullity.lean#L20), [`mean_bound`](../../formalization/CircularLaw/SublinearNullity.lean#L88), [`sublinear_nullity`](../../formalization/CircularLaw/SublinearNullity.lean#L102), [`SharpStatement.sublinear_nullity`](../../formalization/SharpStatement.lean#L206) | The target precedes the degree choice. The direct formulation tests the complex kernel of the unscaled matrix and uses the same degree for both limits. |
 | [2.1 · A finite obstruction](obstruction.tex#L3) | [`flat_obstruction`](../../formalization/CircularLaw/DivAtomObstruction.lean#L47) | The finite obstruction uses a bounded Lipschitz test. |
 | [2.2 · Empty columns](obstruction.tex#L31) | [`variance`](../../formalization/CircularLaw/VoidMoments.lean#L89), [`asymptotic`](../../formalization/CircularLaw/VoidRate.lean#L45), [`zero_column_expectation`](../../formalization/CircularLaw/ZeroColumns.lean#L16), [`many_zero_columns`](../../formalization/CircularLaw/ZeroColumns.lean#L37), [`zero_column_fraction`](../../formalization/CircularLaw/ZeroColumns.lean#L50), [`no_zero_columns_above_log`](../../formalization/CircularLaw/ZeroColumns.lean#L70) | The mean, variance, concentration and two regimes are separate results. |
 | [3.1 · Singular values in raw units](reduction.tex#L25) | [`half_minimum_limit`](../../formalization/CircularLaw/DenseMinimum.lean#L83), [`base_law`](../../formalization/CircularLaw/DivBaseLaw.lean#L35), [`lower_ranks`](../../formalization/CircularLaw/DenseBad.lean#L84) | Three bounds. See the raw thresholds and the inclusive index interval in the formalization. |
@@ -33,7 +34,7 @@ This index does not certify the natural-language exposition.
 | [8.1 · Reference square](induction.tex#L39) | [`swapAtMiss_twice`](../../formalization/CircularLaw/DivSwapReference.lean#L20), [`swapAtMiss_hit`](../../formalization/CircularLaw/DivSwapReference.lean#L27), [`compare_reference`](../../formalization/CircularLaw/DivSwapReference.lean#L56) | The construction is used as a finite product permutation and a probability comparison. |
 | [8.2 · Simultaneous sampling](induction.tex#L64) | [`DrawReady.capture`](../../formalization/CircularLaw/DivCapture.lean#L21) | [CaptureAudit](../../formalization/CaptureAudit.lean) checks a vanishing bound separately. The formal induction uses the finite bound of four times 10⁻⁹, which suffices for the pair estimate. |
 | [8.3 · Mass on the tested labels](induction.tex#L134) | [`rich_of_reference`](../../formalization/CircularLaw/DivTransferMass.lean#L54), [`mass_law`](../../formalization/CircularLaw/DivRichLaw.lean#L64), [`Stage.pair_law`](../../formalization/CircularLaw/DivPairLaw.lean#L47), [`ranks`](../../formalization/CircularLaw/DivRankInduction.lean#L48) | Transfer to the original square, followed by the unconditional failure estimate for each pair and the decreasing rank induction. |
-| [10.1 · Aggregate loss](loss.tex#L17) | [`uniform_regularization_loss`](../../formalization/CircularLaw/RegularizationLaw.lean#L15), [`regularization_loss_iff`](../../formalization/CircularLaw/LossCriterion.lean#L18), [`singular_log_uniform_integrability`](../../formalization/CircularLaw/LossCriterion.lean#L35), [`SharpStatement.aggregate`](../../formalization/SharpStatement.lean#L206), [`SharpStatement.sparse_loss_iff`](../../formalization/SharpStatement.lean#L231), [`SharpStatement.absolute`](../../formalization/SharpStatement.lean#L247) | See the six direct checks for both normalizations below. |
+| [10.1 · Aggregate loss](loss.tex#L17) | [`uniform_regularization_loss`](../../formalization/CircularLaw/RegularizationLaw.lean#L15), [`regularization_loss_iff`](../../formalization/CircularLaw/LossCriterion.lean#L18), [`singular_log_uniform_integrability`](../../formalization/CircularLaw/LossCriterion.lean#L35), [`SharpStatement.aggregate`](../../formalization/SharpStatement.lean#L226), [`SharpStatement.sparse_loss_iff`](../../formalization/SharpStatement.lean#L251), [`SharpStatement.absolute`](../../formalization/SharpStatement.lean#L267) | See the six direct checks for both normalizations below. |
 
 ## Reading the dependencies
 
@@ -52,10 +53,10 @@ and the proof of the transfer by changing the degree and taking complements.
 
 | Conclusion | Variance normalization | Sparse degree normalization |
 |---|---|---|
-| Simultaneous interval | [`SharpStatement.aggregate`](../../formalization/SharpStatement.lean#L206) | [`SharpStatement.sparse_aggregate`](../../formalization/SharpStatement.lean#L267) |
-| Vanishing loss iff the radius vanishes | [`SharpStatement.variance_loss_iff`](../../formalization/SharpStatement.lean#L281) | [`SharpStatement.sparse_loss_iff`](../../formalization/SharpStatement.lean#L231) |
-| Absolute logarithmic tail | [`SharpStatement.absolute`](../../formalization/SharpStatement.lean#L247) | [`SharpStatement.sparse_absolute`](../../formalization/SharpStatement.lean#L293) |
+| Simultaneous interval | [`SharpStatement.aggregate`](../../formalization/SharpStatement.lean#L226) | [`SharpStatement.sparse_aggregate`](../../formalization/SharpStatement.lean#L287) |
+| Vanishing loss iff the radius vanishes | [`SharpStatement.variance_loss_iff`](../../formalization/SharpStatement.lean#L301) | [`SharpStatement.sparse_loss_iff`](../../formalization/SharpStatement.lean#L251) |
+| Absolute logarithmic tail | [`SharpStatement.absolute`](../../formalization/SharpStatement.lean#L267) | [`SharpStatement.sparse_absolute`](../../formalization/SharpStatement.lean#L313) |
 
 [BernoulliAudit](../../formalization/BernoulliAudit.lean) verifies the fixed-cutoff input
-to Sections 9 and 10. [PlainModel](../../formalization/PlainModel.lean) gives all 12 direct
+to Sections 9 and 10. [PlainModel](../../formalization/PlainModel.lean) gives all 13 direct
 statements, including the two counting results, using mathlib alone.

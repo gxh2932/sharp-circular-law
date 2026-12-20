@@ -1,8 +1,8 @@
-# Verification record for preprint v1.0
+# Verification record for preprint v1.1
 
 The [manuscript](../research/divergent/divergent.pdf) and the [proof index](../research/divergent/REVIEW_MAP.md)
-cover 19 labeled results. The [direct statements](../formalization/SHARP_STATEMENT_REVIEW.md)
-provide 12 checks in a counting model, including two facts about sample size and
+cover 20 labeled results. The [direct statements](../formalization/SHARP_STATEMENT_REVIEW.md)
+provide 13 checks in a counting model, including two facts about sample size and
 the conclusions of Theorem 10.1 for each of its two normalizations.
 These counts refer to different things.
 
@@ -11,25 +11,28 @@ These counts refer to different things.
 | Check | Result |
 |---|---|
 | [Lake build](build.log) | Succeeded with pinned dependencies and cached objects for the unchanged modules. The job count includes dependencies and cache hits. |
-| [Axiom audit](Audit.log) | 12,934 declarations including generated helpers in the library namespace. The allowed transitive axioms are `propext`, `Classical.choice` and `Quot.sound`. |
-| [Direct counting formulation](SharpStatement.log) | All 12 checks passed, including explicit determinant-zero events. |
+| [Axiom audit](Audit.log) | 12,944 declarations including generated helpers in the library namespace. The allowed transitive axioms are `propext`, `Classical.choice` and `Quot.sound`. |
+| [Direct counting formulation](SharpStatement.log) | All 13 checks passed, including the complex kernel bound in Corollary 1.4 and explicit determinant-zero events. |
 | [Comparison](Comparison.log) | Every proof term checked against its counterpart in [PlainModel](../formalization/PlainModel.lean), which imports Mathlib alone. |
 | [Sampling](CaptureAudit.log) and [Bernoulli cutoff](BernoulliAudit.log) | The separate checks for Lemma 8.2 and the fixed-cutoff input of Sections 9 and 10 passed. |
 | [Targeted kernel replay](replay.log) | Lean replayed the five review modules against their imports. |
-| [Project kernel replay](project-replay.log) | Lean replayed 13,097 declarations in 1,134 modules over compiled mathlib. The count includes the library entry point and the five review modules. |
+| [Project kernel replay](project-replay.log) | Lean replayed 13,112 declarations in 1,135 modules over compiled mathlib. The count includes the library entry point and the five review modules. |
 
 ## Scope of the evidence
 
-The 1,128 library source files under `CircularLaw/` matched their hashes from a
-previous clean compilation. Only the dependencies of the four imports in
-[CircularLaw.lean](../formalization/CircularLaw.lean) were carried forward.
-The new entry point, direct statements, comparison and checks were compiled
-for this distribution. The release checks ran with two separate object sets, one from
-the prior clean compilation and one from Lake. Both runs gave identical
-axiom reports. The build log includes a tactic suggestion from a cached
-module. The final build succeeded. The project replay uses
-Lean's own kernel over the pinned mathlib environment. The optional full replay
-starting from an empty kernel environment was not repeated for this edition.
+The 1,128 library files carried over from v1.0 under `CircularLaw/` match
+the corresponding Lean sources in its deposit archive byte for byte.
+The new [SublinearNullity module](../formalization/CircularLaw/SublinearNullity.lean)
+proves Corollary 1.4. It chooses the degree as a function of the target sequence
+and bounds the complex nullity of the original matrix. The direct check
+uses Boolean matrices with a prescribed number of ones in each row.
+
+Lake reused cached objects for unchanged modules. The build included the new
+module, the updated entry point and the review modules. The informational
+tactic suggestion in the build log comes from an unchanged cached module.
+Lean's kernel replay checked the project against the pinned, compiled Mathlib
+environment. The optional replay of all dependencies from an empty kernel
+environment was not repeated for this edition.
 
 These checks do not establish priority, replace peer review or certify
 every sentence of the mathematical exposition. The [proof map](../research/divergent/REVIEW_MAP.md)

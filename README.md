@@ -1,8 +1,8 @@
 # The sharp degree criterion for the circular law with independent row slices
 
-**Griffin P. Hurt · Preprint v1.0 · December 20, 2026**
+**Griffin P. Hurt · Preprint v1.1 · December 20, 2026**
 
-[Research page](https://gxh2932.github.io/sharp-circular-law/) · [Read the paper](research/divergent/divergent.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25457726) · [alphaXiv](https://www.alphaxiv.org/abs/2612.sharp-circular-law) · [Examples](research/divergent/RESULTS.md) · [Proof map](research/divergent/REVIEW_MAP.md) · [Lean instructions](formalization/README.md) · [BibTeX](citation.bib)
+[Research page](https://gxh2932.github.io/sharp-circular-law/) · [Read the paper](research/divergent/divergent.pdf) · [Zenodo v1.1](https://doi.org/10.5281/zenodo.25461234) · [alphaXiv](https://www.alphaxiv.org/abs/2612.sharp-circular-law) · [Examples](research/divergent/RESULTS.md) · [Proof map](research/divergent/REVIEW_MAP.md) · [Lean instructions](formalization/README.md) · [BibTeX](citation.bib)
 
 Choose exactly $d$ ones uniformly and independently in each row of an $n$ by $n$
 matrix $M$. The diagonal is eligible and the column sums are unrestricted.
@@ -17,6 +17,11 @@ For example, $d=\lceil\log\log\log n\rceil$ works even though the matrix
 is singular with probability tending to one. The paper also proves a
 logarithmic determinant limit at every fixed nonzero shift and controls the
 loss from regularization at every vanishing scale.
+
+**New in v1.1.** For each positive integer sequence $k(n)=o(n)$, a choice
+of divergent sparse degree gives the circular limit while the nullity is at
+least $k(n)$ with probability tending to one. See Corollary 1.4 and its
+[Lean proof](formalization/CircularLaw/SublinearNullity.lean).
 
 ## Reading the proof
 
@@ -44,7 +49,7 @@ Griffin P. Hurt directed the research, prompted the AI systems and contributed i
 
 ## Citation and licensing
 
-Griffin P. Hurt. *The sharp degree criterion for the circular law with independent row slices*. Preprint v1.0 (2026). [10.5281/zenodo.25457726](https://doi.org/10.5281/zenodo.25457726).
+Griffin P. Hurt. *The sharp degree criterion for the circular law with independent row slices*. Preprint v1.1 (2026). [10.5281/zenodo.25461234](https://doi.org/10.5281/zenodo.25461234).
 
 You are welcome to use the proof guides and examples in teaching, check the arguments and build on the results.
 

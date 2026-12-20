@@ -7,7 +7,7 @@ stays bounded along even one infinite subsequence, the circular law fails.
 This preprint extends the
 [logarithmic-degree result](https://doi.org/10.5281/zenodo.23289935)
 to the exact threshold. The main results have Lean proofs. See
-[Section 11](divergent.pdf#page=21) for the scope of verification and the AI disclosure.
+[Section 11](divergent.pdf#page=22) for the scope of verification and the AI disclosure.
 
 ## The model and the exact answer
 
@@ -55,6 +55,19 @@ $n-d$ is bounded, all-one columns play the same role. Repeated columns
 force a large kernel. Section 2 of the note gives a quantitative test for
 the resulting excess mass at zero.
 
+## How large can the kernel be?
+
+Corollary 1.4 lets us prescribe any positive integer lower bound $k(n)=o(n)$.
+For example, take $k(n)=\lfloor n/\log n\rfloor$ for large $n$. Choosing
+$d=\lfloor\tfrac12\log(n/k(n))\rfloor$ yields the circular law while
+the matrix has at least $k(n)$ independent kernel vectors with probability
+tending to one. The degree sequence depends on the target. Each empty column
+gives a different coordinate vector in the kernel.
+
+A fixed positive fraction of the dimension would be impossible. The
+multiplicity of zero as an eigenvalue is at least the nullity, and uniform
+area measure on the disk assigns zero mass to the origin.
+
 ## What made the proof work
 
 The proof studies $X-zI$ one fixed nonzero complex shift $z$ at a time.
@@ -89,7 +102,7 @@ $M/\sqrt d-zI$ when $d\to\infty$ and $d=o(n)$.
 ## Where to check
 
 * [Preprint](divergent.pdf) with the [LaTeX source](divergent.tex)
-* [Review map for all 19 labeled results](REVIEW_MAP.md)
+* [Review map for all 20 labeled results](REVIEW_MAP.md)
 * [Direct counting formulation](../../formalization/SharpStatement.lean) and [statement review](../../formalization/SHARP_STATEMENT_REVIEW.md)
 * [Sparse proof](../../formalization/DIVERGENT_PROOF.md) and [all-density proof](../../formalization/DENSE_PROOF.md)
 * [Build and audit instructions](../../formalization/README.md)

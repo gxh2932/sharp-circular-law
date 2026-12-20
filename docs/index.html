@@ -15,10 +15,10 @@
   <meta name="citation_title" content="The sharp degree criterion for the circular law with independent row slices">
   <meta name="citation_author" content="Hurt, Griffin P.">
   <meta name="citation_publication_date" content="2026/12/20">
-  <meta name="citation_doi" content="10.5281/zenodo.25457726">
   <meta name="citation_pdf_url" content="https://gxh2932.github.io/sharp-circular-law/paper.pdf">
   <meta name="citation_abstract_html_url" content="https://gxh2932.github.io/sharp-circular-law/">
   <meta name="citation_language" content="en">
+  <meta name="citation_doi" content="10.5281/zenodo.25461234">
   <meta name="citation_publisher" content="Zenodo">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The sharp degree criterion for the circular law with independent row slices">
@@ -32,18 +32,18 @@
     "@type": "ScholarlyArticle",
     "headline": "The sharp degree criterion for the circular law with independent row slices",
     "author": {"@type":"Person","name":"Griffin P. Hurt"},
-    "identifier": "https://doi.org/10.5281/zenodo.25457726",
     "url": "https://gxh2932.github.io/sharp-circular-law/",
     "datePublished": "2026-12-20",
-    "version": "v1.0",
+    "version": "v1.1",
     "creativeWorkStatus": "Preprint",
     "isAccessibleForFree": true,
     "inLanguage": "en",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "encoding": {"@type":"MediaObject","contentUrl":"https://gxh2932.github.io/sharp-circular-law/paper.pdf","encodingFormat":"application/pdf"},
+    "identifier": "https://doi.org/10.5281/zenodo.25461234",
+    "sameAs": ["https://zenodo.org/records/25461234","https://www.alphaxiv.org/abs/2612.sharp-circular-law"],
     "citation": "https://doi.org/10.5281/zenodo.23289935",
-    "sameAs": ["https://zenodo.org/records/25457726","https://www.alphaxiv.org/abs/2612.sharp-circular-law"],
-    "keywords": ["circular law","sparse random matrices","independent rows","fixed row sums","non-Hermitian random matrices","Lean formalization"]
+    "keywords": ["circular law","sparse random matrices","independent rows","fixed row sums","non-Hermitian random matrices","Lean formalization","nullity","empty columns"]
   }
   </script>
 </head>
@@ -64,16 +64,16 @@
         <div>
           <p class="label">Probability &nbsp; / &nbsp; Random matrices</p>
           <h1>The sharp degree criterion for the circular law with independent row slices</h1>
-          <p class="byline">Griffin P. Hurt &nbsp;·&nbsp; <time datetime="2026-12-20">December 20, 2026</time> &nbsp;·&nbsp; Preprint v1.0</p>
+          <p class="byline">Griffin P. Hurt &nbsp;·&nbsp; <time datetime="2026-12-20">December 20, 2026</time> &nbsp;·&nbsp; Preprint v1.1</p>
           <div class="actions">
             <a class="primary" href="paper.pdf">Read the PDF <span aria-hidden="true">↗</span></a>
-            <a href="https://doi.org/10.5281/zenodo.25457726">Zenodo</a>
+            <a href="https://doi.org/10.5281/zenodo.25461234">Zenodo</a>
             <a href="https://www.alphaxiv.org/abs/2612.sharp-circular-law">alphaXiv</a>
           </div>
         </div>
         <figure>
           <img width="420" height="420" src="spectrum.svg" alt="The normalized eigenvalues of one sampled matrix fill a disk bounded approximately by the dashed unit circle.">
-          <figcaption><a href="https://github.com/gxh2932/sharp-circular-law/blob/main/docs/spectrum.py">Sample spectrum</a> · <i>n</i> = 1,024 · <i>d</i> = 16<br>Constant row-sum eigenvalue omitted.</figcaption>
+          <figcaption><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.1/docs/spectrum.py">Sample spectrum</a> · <i>n</i> = 1,024 · <i>d</i> = 16<br>Constant row-sum eigenvalue omitted.</figcaption>
         </figure>
       </div>
       <section class="wrap" id="abstract">
@@ -81,7 +81,7 @@
         <div class="body">
           <p>Let <i>M</i> have <i>n</i> independent rows, each uniform among binary vectors of length <i>n</i> with exactly <i>d</i> ones, 1 ≤ <i>d</i> &lt; <i>n</i>. The empirical eigenvalue distribution of <i>M</i>/√(<i>d</i>(1 − <i>d</i>/<i>n</i>)) converges in probability to the circular law if and only if</p>
           <p class="formula" role="math" aria-label="The minimum of d and n minus d tends to infinity">min(<i>d</i>, <i>n</i> − <i>d</i>) → ∞.</p>
-          <p>Thus any divergent sparse degree suffices, even when empty columns force singularity with high probability. For each fixed nonzero complex shift we prove convergence of the normalized log determinant and control the logarithmic loss at every vanishing regularization scale. A block of unused columns selects rows independently of a coupled reference matrix, allowing us to sample its small singular subspace. The main results are formalized in Lean.</p>
+          <p>Thus any divergent sparse degree suffices. For every positive integer sequence <i>k</i>(<i>n</i>) = <i>o</i>(<i>n</i>), we can choose such a degree so that empty columns force dim ker <i>M</i> ≥ <i>k</i>(<i>n</i>) with probability tending to one. For each fixed nonzero complex shift we prove convergence of the normalized log determinant and control the logarithmic loss at every vanishing regularization scale. A block of unused columns selects rows independently of a coupled reference matrix, allowing us to sample its small singular subspace. The main results are formalized in Lean.</p>
         </div>
       </section>
       <section class="wrap" id="threshold">
@@ -89,34 +89,35 @@
         <div class="body">
           <p>Both the number of ones and the number of zeros in each row must grow without bound. For instance, choosing ⌈log log log <i>n</i>⌉ ones per row works for sufficiently large <i>n</i>. Choosing seven ones per row forever fails.</p>
           <p>The <a href="https://gxh2932.github.io/circular-law-independent-row-slices/">earlier preprint</a> established the circular law for sufficiently large logarithmic degree in the sparse regime. This paper gives the exact condition at both ends of the density range.</p>
-          <p class="links"><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.0/research/divergent/RESULTS.md">More examples ↗</a><a href="https://github.com/gxh2932/circular-law-independent-row-slices">Earlier repository ↗</a></p>
+          <p class="links"><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.1/research/divergent/RESULTS.md">More examples ↗</a><a href="https://github.com/gxh2932/circular-law-independent-row-slices">Earlier repository ↗</a></p>
         </div>
       </section>
       <section class="wrap" id="proofs">
         <h2>Lean proofs</h2>
         <div class="body">
-          <p>The proof map connects 19 labeled results in the paper to Lean declarations. The statement review explains the probability model, the normalization and the scope of the 12 direct checks.</p>
+          <p>The proof map connects 20 labeled results in the paper to Lean declarations. The statement review explains the probability model, the normalization and the scope of the 13 direct checks.</p>
           <ul>
-            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.0/research/divergent/REVIEW_MAP.md">Proof map</a></li>
-            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.0/formalization/SHARP_STATEMENT_REVIEW.md">Statement review</a></li>
-            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.0/formalization/SharpStatement.lean">Main statements in Lean</a></li>
-            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.0/formalization/README.md">Build and audit instructions</a></li>
-            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.0/verification/README.md">Verification record</a></li>
+            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.1/research/divergent/REVIEW_MAP.md">Proof map</a></li>
+            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.1/formalization/SHARP_STATEMENT_REVIEW.md">Statement review</a></li>
+            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.1/formalization/SharpStatement.lean">Main statements in Lean</a></li>
+            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.1/formalization/CircularLaw/SublinearNullity.lean">Corollary 1.4 in Lean</a></li>
+            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.1/formalization/README.md">Build and audit instructions</a></li>
+            <li><a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.1/verification/README.md">Verification record</a></li>
           </ul>
         </div>
       </section>
       <section class="wrap" id="citation">
         <h2>Citation</h2>
         <div class="body">
-          <p>Hurt, Griffin P. (2026). <cite>The sharp degree criterion for the circular law with independent row slices</cite> (v1.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.25457726">https://doi.org/10.5281/zenodo.25457726</a></p>
-          <p class="links"><a href="citation.bib" download>Download BibTeX ↓</a><a href="https://github.com/gxh2932/sharp-circular-law/releases/tag/v1.0">Manuscript and Lean sources ↗</a></p>
+          <p>Hurt, Griffin P. (2026). <cite>The sharp degree criterion for the circular law with independent row slices</cite> (v1.1). Zenodo. <a href="https://doi.org/10.5281/zenodo.25461234">https://doi.org/10.5281/zenodo.25461234</a></p>
+          <p class="links"><a href="citation.bib" download>Download BibTeX ↓</a><a href="https://github.com/gxh2932/sharp-circular-law/releases/tag/v1.1">Manuscript and Lean sources ↗</a></p>
           <p class="small">Griffin P. Hurt directed the research, prompted the AI systems and contributed ideas. AI systems performed most of the mathematical development and drafting. OpenAI Codex assisted with the literature review, proof development, Lean formalization, manuscript preparation and internal checks for this work. This preprint has not been peer reviewed.</p>
         </div>
       </section>
     </article>
   </main>
   <footer class="wrap small">
-    <p>© 2026 Griffin P. Hurt · Manuscript and original documentation <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Lean code <a href="https://github.com/gxh2932/sharp-circular-law/blob/main/COPYRIGHT.md">Apache 2.0</a></p>
+    <p>© 2026 Griffin P. Hurt · Manuscript and original documentation <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Lean code <a href="https://github.com/gxh2932/sharp-circular-law/blob/v1.1/COPYRIGHT.md">Apache 2.0</a></p>
     <a href="#main">Back to top ↑</a>
   </footer>
 </body>

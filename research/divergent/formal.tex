@@ -19,6 +19,7 @@ Theorem~\ref{thm:log} & \lean{shifted_log_determinant_limit}\\
 Corollary~\ref{cor:singular} & \lean{singular_circular_law}\\
 All fixed iterated logarithms, depth $\ge2$ &
  \lean{iterated_log_singular_circular_law}\\
+Corollary~\ref{cor:nullity} & \lean{sublinear_nullity}\\
 Proposition~\ref{prop:flat} & \lean{Divergent.flat_obstruction}\\
 Empty-column variance & \lean{Void.variance}\\
 Minimum bound & \lean{Dense.half_minimum_limit}\\
@@ -51,8 +52,9 @@ bounded Lipschitz function whose empirical average over characteristic
 roots differs from its area average on the disk. The probability is
 the number of exceptional Boolean matrices divided by $\binom nd^n$.
 A bijection proves this is the same event and probability as in the
-library. The file also covers the fixed-shift limit, the singular
-example and all three conclusions of Theorem~\ref{thm:uniform} in both
+library. For Corollary~\ref{cor:nullity} the direct check uses the
+complex dimension of the kernel of the raw matrix. The file also
+covers the fixed-shift limit, singularity and all three conclusions of Theorem~\ref{thm:uniform} in both
 normalizations. The file \lean{PlainModel.lean} states the propositions
 using only mathlib. In \lean{Comparison.lean} the same proofs type-check
 directly against these propositions.

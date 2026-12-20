@@ -44,15 +44,16 @@ def validate_library(files):
             check(name in graph, 'Missing module ' + name)
             seen.add(name)
             stack.extend(graph[name])
-    check(seen == set(graph) and len(seen) == 1129, 'Unexpected library scope')
-    for name in ('SharpCriterion', 'LossCriterion', 'IteratedLogExamples', 'SparseCriterion'):
+    check(seen == set(graph) and len(seen) == 1130, 'Unexpected library scope')
+    for name in ('SharpCriterion', 'LossCriterion', 'IteratedLogExamples', 'SparseCriterion', 'SublinearNullity'):
         check('CircularLaw.' + name in seen, 'Missing proof target ' + name)
     print(len(seen)-1, 'library modules are reachable from CircularLaw.lean.')
     plain = read(F/'PlainModel.lean')
     check(re.findall(r'^import (.+)$', plain, re.M) == ['Mathlib'], 'Model imports other libraries')
     names = set(re.findall(r'^def (\w+) : Prop :=', plain, re.M))
     direct = read(F/'SharpStatement.lean')
-    check(names == set(re.findall(r'^#print axioms (\w+)$', direct, re.M)) and len(names) == 12,
+    check(names == set(re.findall(r'^#print axioms (\w+)$', direct, re.M)) and
+          'sublinear_nullity' in names and len(names) == 13,
           'Direct proposition list changed')
     expected = {f'theorem {x} : PlainModel.{x} := @SharpStatement.{x}' for x in names}
     check(set(re.findall(r'^theorem .+$', read(F/'Comparison.lean'), re.M)) == expected,
@@ -66,7 +67,9 @@ def validate_library(files):
                          ('CaptureAudit', "'CaptureAudit.capture' depends on axioms: [propext, Classical.choice, Quot.sound]"),
                          ('BernoulliAudit', "'BernoulliAudit.fixed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]")]:
         check(marker in read(V/(file+'.log')), 'Incomplete report ' + file)
-    print('All 12 proof assignments, recorded axiom lists and verification reports match.')
+    check("'CircularLaw.sublinear_nullity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          in read(V/'Audit.log').splitlines(), 'Missing nullity axiom check')
+    print('All 13 proof assignments, recorded axiom lists and verification reports match.')
 
 
 def validate_manuscript(files):
@@ -77,10 +80,10 @@ def validate_manuscript(files):
                   if re.match(r'^\\begin\{(theorem|lem|cor|prop)\}', line)}
     index = read(D/'REVIEW_MAP.md')
     mapped = [(p, int(line)) for p, line in re.findall(r'\]\((\w+\.tex)#L(\d+)\)', index)]
-    check(len(mapped) == len(statements) == 19 and set(mapped) == statements,
+    check(len(mapped) == len(statements) == 20 and set(mapped) == statements,
           'Stale statement index')
     links = re.findall(r'\[`([^`\n]+)`\]\(([^)\n]+\.lean)#L(\d+)\)', index)
-    check(len(links) == 66, 'Incomplete list of proof links')
+    check(len(links) == 70, 'Incomplete list of proof links')
     for label, path, line in links:
         target = (D/path).resolve()
         check(target in files and F in target.parents, 'Proof link outside package')

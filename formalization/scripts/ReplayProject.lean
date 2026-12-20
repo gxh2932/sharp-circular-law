@@ -17,7 +17,7 @@ unsafe def main : IO Unit := do
     for entry in (← System.FilePath.readDir "CircularLaw") do
       if entry.path.extension == some "lean" then
         modules := modules.push ((Name.mkSimple "CircularLaw").str (entry.fileName.dropEnd 5).toString)
-    unless modules.size == 1134 do
+    unless modules.size == 1135 do
       throw (IO.userError "Unexpected number of modules")
     let mut additions : Std.HashMap Name ConstantInfo := {}
     for m in modules do
@@ -30,7 +30,10 @@ unsafe def main : IO Unit := do
     for (_, ci) in additions do
       if !ci.isUnsafe && !ci.isPartial then count := count + 1
     IO.println s!"Replaying {count} declarations from {modules.size} modules over Mathlib"
-    unless additions.contains `SharpStatement.sharp && additions.contains `Comparison.sharp do
+    unless additions.contains `SharpStatement.sharp && additions.contains `Comparison.sharp &&
+        additions.contains `CircularLaw.sublinear_nullity &&
+        additions.contains `SharpStatement.sublinear_nullity &&
+        additions.contains `Comparison.sublinear_nullity do
       throw (IO.userError "Incomplete declaration set")
     let checked ← env.replay' additions
     for (nm, ci) in additions do

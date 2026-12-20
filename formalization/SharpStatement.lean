@@ -202,6 +202,26 @@ theorem singular (d : ℕ → ℕ) (hd : Tendsto d atTop atTop)
   rw [probability_eq]
   simp only [nonsingular_iff hp (by omega : d n < n)]
 
+/-- Corollary 1.4 for the raw Boolean matrix, with the same degrees in both limits. -/
+theorem sublinear_nullity (k : ℕ → ℕ) (hk : ∀ᶠ n in atTop, 0 < k n)
+    (hs : Tendsto (fun n => (k n : ℝ) / n) atTop (𝓝 0)) :
+    ∃ d : ℕ → ℕ, (∀ᶠ n in atTop, 0 < d n ∧ d n < n) ∧ Tendsto d atTop atTop ∧
+      Tendsto (fun n => (d n : ℝ) / n) atTop (𝓝 0) ∧ converges d ∧
+      Tendsto (fun n => probability (n := n) (d := d n)
+        (fun A => k n ≤ Module.finrank ℂ (LinearMap.ker (raw A).toLin'))) atTop (𝓝 1) := by
+  obtain ⟨d,hv,hd,hsp,hc,ht⟩ := CircularLaw.sublinear_nullity k hk hs
+  refine ⟨d,hv,hd,hsp,(converges_iff d).mpr hc,ht.congr' ?_⟩
+  filter_upwards with n
+  rw [probability_eq]
+  have he (x : CircularLaw.RowSliceMatrix n (d n)) :
+      raw (ofSupports x) = CircularLaw.sliceMatrix x := by
+    ext i j
+    simp [raw,ofSupports,CircularLaw.sliceMatrix,CircularLaw.rowEntry]
+  refine congrArg (CircularLaw.uniformProbability (α := CircularLaw.RowSliceMatrix n (d n))) ?_
+  funext x
+  exact congrArg (fun M : Matrix (Fin n) (Fin n) ℂ =>
+    k n ≤ Module.finrank ℂ (LinearMap.ker M.toLin')) (he x).symm
+
 /-- All-density formulation of the aggregate loss bound. -/
 theorem aggregate (d : ℕ → ℕ)
     (h : Tendsto (fun n => min (d n) (n - d n)) atTop atTop)
@@ -314,6 +334,7 @@ theorem sparse_absolute (d : ℕ → ℕ)
 #print axioms sharp
 #print axioms shifted
 #print axioms singular
+#print axioms sublinear_nullity
 #print axioms aggregate
 #print axioms sparse_loss
 #print axioms sparse_loss_iff

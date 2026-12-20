@@ -13,6 +13,7 @@ theorem positive_count : PlainModel.positive_count := @SharpStatement.positive_c
 theorem sharp : PlainModel.sharp := @SharpStatement.sharp
 theorem shifted : PlainModel.shifted := @SharpStatement.shifted
 theorem singular : PlainModel.singular := @SharpStatement.singular
+theorem sublinear_nullity : PlainModel.sublinear_nullity := @SharpStatement.sublinear_nullity
 theorem aggregate : PlainModel.aggregate := @SharpStatement.aggregate
 theorem sparse_loss : PlainModel.sparse_loss := @SharpStatement.sparse_loss
 theorem sparse_loss_iff : PlainModel.sparse_loss_iff := @SharpStatement.sparse_loss_iff
@@ -26,6 +27,7 @@ theorem sparse_absolute : PlainModel.sparse_absolute := @SharpStatement.sparse_a
 #print axioms sharp
 #print axioms shifted
 #print axioms singular
+#print axioms sublinear_nullity
 #print axioms aggregate
 #print axioms sparse_loss
 #print axioms sparse_loss_iff

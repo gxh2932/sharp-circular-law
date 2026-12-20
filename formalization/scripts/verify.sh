@@ -19,14 +19,14 @@ import re,sys
 p=Path(sys.argv[1])
 direct=(p/'SharpStatement.log').read_text()
 names=re.findall(r'^#print axioms (\w+)$',Path('SharpStatement.lean').read_text(),re.M)
-assert len(set(names))==12
+assert len(set(names))==13 and 'sublinear_nullity' in names
 expected={f"'{ns}.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" for ns in ['SharpStatement'] for name in names}
 assert set(direct.splitlines())==expected
 assert (p/'Comparison.log').read_text().replace("'Comparison.","'SharpStatement.")==direct
 assert 'Axiom audit passed:' in (p/'Audit.log').read_text()
 for k in ('CaptureAudit','BernoulliAudit'):
     assert (p/(k+'.log')).read_text().strip().endswith('depends on axioms: [propext, Classical.choice, Quot.sound]')
-print('All 12 direct statements matched. The library and supplementary axiom checks passed.')
+print('All 13 direct statements matched. The library and supplementary axiom checks passed.')
 PY
 LEAN_NUM_THREADS=1 lake env leanchecker --verbose SharpStatement PlainModel Comparison \
   BernoulliAudit CaptureAudit > "$reports/replay.log" 2>&1 || { cat "$reports/replay.log"; exit 1; }

@@ -8,7 +8,7 @@
 \definecolor{accent}{HTML}{146861}
 \hypersetup{colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,
 pdfauthor={Griffin P. Hurt},
-pdfsubject={Preprint v1.0. Probability theory and random matrices.},
+pdfsubject={Preprint v1.1. Probability theory and random matrices.},
 pdfkeywords={circular law, sparse random matrices, row sums, logarithmic potential, Lean},
 pdftitle={The sharp degree criterion for the circular law with independent row slices}}
 \setlength{\textwidth}{6.12in}
@@ -64,7 +64,7 @@ pdftitle={The sharp degree criterion for the circular law with independent row s
 
 \title[The sharp degree criterion for independent row slices]{The sharp degree criterion for the circular law\\ with independent row slices}
 \author{Griffin P. Hurt}
-\date{December 20, 2026 \quad$\cdot$\quad Preprint v1.0}
+\date{December 20, 2026 \quad$\cdot$\quad Preprint v1.1}
 \thanks{Copyright 2026 Griffin P. Hurt. Licensed under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 For AI use and proof verification, see Section~\ref{sec:formal}.}
@@ -73,8 +73,10 @@ Let $M$ have $n$ independent rows, each uniform among binary
 vectors of length $n$ with exactly $d$ ones, $1\le d<n$. The empirical
 eigenvalue distribution of $M/\sqrt{d(1-d/n)}$ converges in probability
 to the circular law if and only if $\min(d,n-d)\to\infty$. Thus any
-divergent sparse degree suffices, even when empty columns force singularity
-with high probability. For each fixed nonzero complex shift we prove
+divergent sparse degree suffices. For every positive integer sequence
+$k(n)=o(n)$, we can choose such a degree so that empty columns force
+$\dim\ker M\ge k(n)$ with probability tending to one.
+For each fixed nonzero complex shift we prove
 convergence of the normalized log determinant and control the logarithmic
 loss at every vanishing regularization scale. A block of unused columns
 selects rows independently of a coupled reference matrix, allowing us to
@@ -136,6 +138,19 @@ If $d\to\infty$ and $\log n-d\to\infty$, then
 $\PP(\det X=0)\to1$ and $\mu_X\Prob\circmeas$.
 For instance $d=\ceil{\log\log\log n}$ works, as does any fixed
 number of iterated logarithms of depth at least two, rounded up.
+\end{cor}
+
+The next result quantifies how large the kernel can be. The degree
+sequence may depend on the prescribed lower bound.
+
+\begin{cor}[Arbitrarily large sublinear nullity]\label{cor:nullity}
+Let $k=k(n)$ be a sequence of positive integers with $k=o(n)$.
+There exists a degree sequence $d\to\infty$, $d=o(n)$, for which
+\[
+ \mu_X\Prob\circmeas
+ \qquad\text{and}\qquad
+ \PP\{\dim_{\C}\ker M\ge k\}\longrightarrow1.
+\]
 \end{cor}
 
 \smallhead{Relation to previous results}

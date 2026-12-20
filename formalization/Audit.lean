@@ -6,6 +6,8 @@ import Lean.Util.CollectAxioms
 #print axioms CircularLaw.sparse_circular_law_iff
 #print axioms CircularLaw.shifted_log_determinant_limit
 #print axioms CircularLaw.singular_circular_law
+#print axioms CircularLaw.zero_columns_le_nullity
+#print axioms CircularLaw.sublinear_nullity
 #print axioms CircularLaw.iterated_log_singular_circular_law
 #print axioms CircularLaw.Divergent.flat_obstruction
 #print axioms CircularLaw.Void.variance
